@@ -8,3 +8,5 @@
   - gold: effects last longer after leaving the range (full gold pyramid: +60 seconds),
   - diamond: the primary effect gets one more level when diamond is at least half of the pyramid.
   Metals and gems from other mods count through the `c:storage_blocks/*` tags (steel, silver, ruby...).
+- 5th pyramid layer: an 11x11 layer under a full pyramid gives level 5, with a base range of 60 blocks and longer
+  effects. Level 5 is the level that will unlock the area effects.

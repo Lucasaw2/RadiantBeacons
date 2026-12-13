@@ -104,4 +104,8 @@ public final class ModConfigs {
     public static int diamondExtraLevels() {
         return DIAMOND_EXTRA_LEVELS.getAsInt();
     }
+
+    public static boolean fifthLayer() {
+        return FIFTH_LAYER.getAsBoolean();
+    }
 }

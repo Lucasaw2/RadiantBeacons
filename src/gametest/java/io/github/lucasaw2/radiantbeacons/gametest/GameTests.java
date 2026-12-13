@@ -42,6 +42,7 @@ public final class GameTests {
             loaded = true;
             BeaconBaseTests.init();
             MineralBonusTests.init();
+            FifthLayerTests.init();
         }
     }
 
