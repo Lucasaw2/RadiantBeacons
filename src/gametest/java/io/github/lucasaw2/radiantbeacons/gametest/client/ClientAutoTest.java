@@ -194,6 +194,10 @@ public final class ClientAutoTest {
     }
 
     private static void shot(String name) {
+        step("clean before " + name, 4, () -> {
+            Minecraft.getInstance().gui.hud.getChat().clearMessages(false);
+            Minecraft.getInstance().gui.toastManager().clear();
+        });
         step("screenshot " + name, 5, () -> {
             Minecraft mc = Minecraft.getInstance();
             Screenshot.grab(mc.gameDirectory, name + ".png", mc.gameRenderer.mainRenderTarget(), 1, message -> info("screenshot " + name + ".png"));

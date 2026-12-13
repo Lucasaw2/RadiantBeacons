@@ -16,6 +16,6 @@
     fast (block tag `radiantbeacons:area_growth`, modded crops through `c:crops`),
   - villager discounts: 20% off every trade.
 - Emerald makes the area effects stronger: a full emerald pyramid makes plants grow 3 times as fast and gives 40% off.
-- Netherite: with at least 20% netherite in the pyramid, a new "Netherite" panel of the beacon screen unlocks 4 more
+- Netherite: with at least 20% netherite in the pyramid, a new "Netherite" tab of the beacon screen (which shows the pyramid's netherite share) unlocks 4 more
   primary effects: Night Vision (never blinks), Fire Resistance, Slow Falling and Saturation. Like the vanilla primary
   effects, they can be combined with Regeneration or their own level II at level 4.
