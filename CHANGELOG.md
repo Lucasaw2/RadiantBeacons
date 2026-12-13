@@ -19,3 +19,5 @@
 - Netherite: with at least 20% netherite in the pyramid, a new "Netherite" tab of the beacon screen (which shows the pyramid's netherite share) unlocks 4 more
   primary effects: Night Vision (never blinks), Fire Resistance, Slow Falling and Saturation. Like the vanilla primary
   effects, they can be combined with Regeneration or their own level II at level 4.
+- Range preview: look at a beacon to see its zone as a frame in the world (green when the area effects work), a line on
+  the ground at the border, and its level and range above the hotbar. Can be turned off in the client config.

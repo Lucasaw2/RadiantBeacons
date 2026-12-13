@@ -1,0 +1,26 @@
+package io.github.lucasaw2.radiantbeacons.client;
+
+import io.github.lucasaw2.radiantbeacons.RadiantBeacons;
+import net.minecraft.client.Minecraft;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+
+/** NeoForge hooks of the client (a Fabric version only needs to rewrite this class). */
+@EventBusSubscriber(modid = RadiantBeacons.MOD_ID, value = Dist.CLIENT)
+public final class ClientEvents {
+    private ClientEvents() {
+    }
+
+    @SubscribeEvent
+    public static void onTick(ClientTickEvent.Post event) {
+        RangePreview.tick(Minecraft.getInstance());
+    }
+
+    @SubscribeEvent
+    public static void onWorldGeometry(SubmitCustomGeometryEvent event) {
+        RangePreview.render(Minecraft.getInstance().gameRenderer.mainCamera(), event.getPoseStack(), event.getSubmitNodeCollector());
+    }
+}

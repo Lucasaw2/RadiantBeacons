@@ -44,7 +44,7 @@ public final class ModConfigs {
     static {
         var client = new ModConfigSpec.Builder();
         RANGE_PREVIEW = client
-                .comment("Show the beacon's range when you look at it")
+                .comment("Show the beacon's range (a frame in the world, level and range above the hotbar) when you look at it")
                 .define("rangePreview", true);
         CLIENT_SPEC = client.build();
 
@@ -163,5 +163,9 @@ public final class ModConfigs {
 
     public static double netheriteThreshold() {
         return NETHERITE_THRESHOLD.getAsDouble();
+    }
+
+    public static boolean rangePreview() {
+        return RANGE_PREVIEW.getAsBoolean();
     }
 }

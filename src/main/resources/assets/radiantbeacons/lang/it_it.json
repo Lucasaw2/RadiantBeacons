@@ -14,7 +14,7 @@
   "radiantbeacons.configuration.villagerDiscounts": "Sconti dei villici",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "I villici nel raggio del faro vendono a meno",
   "radiantbeacons.configuration.rangePreview": "Anteprima del raggio",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra il raggio del faro quando lo guardi",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra il raggio del faro (una cornice nel mondo, livello e raggio sopra la barra rapida) quando lo guardi",
   "radiantbeacons.configuration.bonusStrength": "Forza dei bonus",
   "radiantbeacons.configuration.bonusStrength.tooltip": "Forza del bonus di ogni minerale, per una piramide fatta solo di quel minerale",
   "radiantbeacons.configuration.ironRangeBonus": "Ferro: raggio extra",
@@ -36,5 +36,7 @@
   "radiantbeacons.configuration.netheriteThreshold": "Netherite: parte necessaria",
   "radiantbeacons.configuration.netheriteThreshold.tooltip": "Parte di netherite necessaria per sbloccare gli effetti della netherite (0,2 = 20%)",
   "radiantbeacons.beacon.netherite": "Netherite",
-  "radiantbeacons.beacon.netherite_locked": "Serve il %s%% di netherite nella piramide"
+  "radiantbeacons.beacon.netherite_locked": "Serve il %s%% di netherite nella piramide",
+  "radiantbeacons.preview.range": "Faro livello %s · Raggio: %s blocchi",
+  "radiantbeacons.preview.area": "Effetti d'area attivi"
 }

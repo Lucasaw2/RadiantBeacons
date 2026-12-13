@@ -2,7 +2,9 @@ package io.github.lucasaw2.radiantbeacons.gametest.client;
 
 import io.github.lucasaw2.radiantbeacons.RadiantBeacons;
 import io.github.lucasaw2.radiantbeacons.client.BeaconScreenAccess;
+import io.github.lucasaw2.radiantbeacons.beacon.BeaconInfo;
 import io.github.lucasaw2.radiantbeacons.client.NetheriteEffectButton;
+import io.github.lucasaw2.radiantbeacons.client.RangePreview;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.PauseScreen;
@@ -154,6 +156,26 @@ public final class ClientAutoTest {
         });
         step("check night vision", 5, () -> check(Minecraft.getInstance().player.hasEffect(MobEffects.NIGHT_VISION),
                 "the beacon gives Night Vision to the player"));
+        // Range preview on a 5-layer emerald pyramid (range 60, area effects)
+        step("build level-5 pyramid", 20, () -> {
+            for (int layer = 1; layer <= 5; layer++) {
+                command("fill " + (40 - layer) + " " + (-55 - layer) + " " + (40 - layer) + " " + (40 + layer) + " " + (-55 - layer) + " " + (40 + layer) + " minecraft:emerald_block");
+            }
+            command("setblock 40 -55 40 minecraft:beacon");
+            command("tp @s 40.5 -55 41.5 180 48");
+        });
+        step("wait for the beacon (level 5)", 100, () -> { });
+        step("look at the level-5 beacon", 10, () -> command("tp @s 40.5 -55 41.5 180 48"));
+        step("check preview", 2, () -> {
+            BeaconInfo info = RangePreview.shown();
+            check(info != null && info.levels() == 5 && Math.round(info.range()) == 60 && info.areaEffects(),
+                    "the range preview shows level 5, 60 blocks, area effects (" + info + ")");
+        });
+        shot("range_preview_text");
+        step("view from above", 40, () -> command("tp @s 40.5 120 40.5 0 90"));
+        shot("range_preview_above");
+        step("walk to the border", 40, () -> command("tp @s 94.5 -60 40.5 -90 25"));
+        shot("range_preview_border");
         step("report", 5, ClientAutoTest::writeReport);
         step("quit", 0, () -> Minecraft.getInstance().stop());
     }

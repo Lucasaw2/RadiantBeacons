@@ -14,7 +14,7 @@
   "radiantbeacons.configuration.villagerDiscounts": "Villager discounts",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Villagers in the beacon's range sell for less",
   "radiantbeacons.configuration.rangePreview": "Range preview",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Show the beacon's range when you look at it",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Show the beacon's range (a frame in the world, level and range above the hotbar) when you look at it",
   "radiantbeacons.configuration.bonusStrength": "Bonus strength",
   "radiantbeacons.configuration.bonusStrength.tooltip": "How strong each mineral's bonus is, for a pyramid made only of that mineral",
   "radiantbeacons.configuration.ironRangeBonus": "Iron: extra range",
@@ -36,5 +36,7 @@
   "radiantbeacons.configuration.netheriteThreshold": "Netherite: share needed",
   "radiantbeacons.configuration.netheriteThreshold.tooltip": "Share of netherite needed to unlock the netherite effects (0.2 = 20%)",
   "radiantbeacons.beacon.netherite": "Netherite",
-  "radiantbeacons.beacon.netherite_locked": "Needs %s%% netherite in the pyramid"
+  "radiantbeacons.beacon.netherite_locked": "Needs %s%% netherite in the pyramid",
+  "radiantbeacons.preview.range": "Beacon level %s · Range: %s blocks",
+  "radiantbeacons.preview.area": "Area effects active"
 }

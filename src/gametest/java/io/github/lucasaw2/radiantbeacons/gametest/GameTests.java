@@ -45,6 +45,7 @@ public final class GameTests {
             FifthLayerTests.init();
             AreaEffectTests.init();
             NetheriteTests.init();
+            RangePreviewTests.init();
         }
     }
 

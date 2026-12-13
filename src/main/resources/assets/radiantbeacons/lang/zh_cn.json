@@ -14,7 +14,7 @@
   "radiantbeacons.configuration.villagerDiscounts": "村民折扣",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "信标范围内的村民出售价格更低",
   "radiantbeacons.configuration.rangePreview": "范围预览",
-  "radiantbeacons.configuration.rangePreview.tooltip": "注视信标时显示其范围",
+  "radiantbeacons.configuration.rangePreview.tooltip": "注视信标时显示其范围（世界中的边框，以及快捷栏上方的等级和范围）",
   "radiantbeacons.configuration.bonusStrength": "加成强度",
   "radiantbeacons.configuration.bonusStrength.tooltip": "每种矿物的加成强度（以全部由该矿物构成的金字塔计）",
   "radiantbeacons.configuration.ironRangeBonus": "铁：额外范围",
@@ -36,5 +36,7 @@
   "radiantbeacons.configuration.netheriteThreshold": "下界合金：所需比例",
   "radiantbeacons.configuration.netheriteThreshold.tooltip": "解锁下界合金效果所需的下界合金比例（0.2 = 20%）",
   "radiantbeacons.beacon.netherite": "下界合金",
-  "radiantbeacons.beacon.netherite_locked": "金字塔中需要 %s%% 的下界合金"
+  "radiantbeacons.beacon.netherite_locked": "金字塔中需要 %s%% 的下界合金",
+  "radiantbeacons.preview.range": "信标等级 %s · 范围：%s 格",
+  "radiantbeacons.preview.area": "区域效果已生效"
 }

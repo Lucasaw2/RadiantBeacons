@@ -14,7 +14,7 @@
   "radiantbeacons.configuration.villagerDiscounts": "Знижки в селян",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Селяни в радіусі маяка продають дешевше",
   "radiantbeacons.configuration.rangePreview": "Попередній перегляд радіуса",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Показує радіус маяка, коли ви на нього дивитеся",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Показує радіус маяка (рамка у світі, рівень і радіус над панеллю швидкого доступу), коли ви на нього дивитеся",
   "radiantbeacons.configuration.bonusStrength": "Сила бонусів",
   "radiantbeacons.configuration.bonusStrength.tooltip": "Сила бонусу кожного мінералу для піраміди лише з цього мінералу",
   "radiantbeacons.configuration.ironRangeBonus": "Залізо: дод. радіус",
@@ -36,5 +36,7 @@
   "radiantbeacons.configuration.netheriteThreshold": "Незерит: потрібна частка",
   "radiantbeacons.configuration.netheriteThreshold.tooltip": "Частка незериту, потрібна для ефектів незериту (0,2 = 20%)",
   "radiantbeacons.beacon.netherite": "Незерит",
-  "radiantbeacons.beacon.netherite_locked": "Потрібно %s%% незериту в піраміді"
+  "radiantbeacons.beacon.netherite_locked": "Потрібно %s%% незериту в піраміді",
+  "radiantbeacons.preview.range": "Маяк, рівень %s · Радіус: %s блоків",
+  "radiantbeacons.preview.area": "Ефекти області активні"
 }

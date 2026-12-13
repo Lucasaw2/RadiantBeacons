@@ -14,7 +14,7 @@
   "radiantbeacons.configuration.villagerDiscounts": "Réductions chez les villageois",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Les villageois dans la portée de la balise vendent moins cher",
   "radiantbeacons.configuration.rangePreview": "Aperçu de la portée",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Affiche la portée de la balise quand vous la regardez",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Affiche la portée de la balise (un cadre dans le monde, le niveau et la portée au-dessus de la barre d'objets) quand vous la regardez",
   "radiantbeacons.configuration.bonusStrength": "Force des bonus",
   "radiantbeacons.configuration.bonusStrength.tooltip": "Force du bonus de chaque minerai, pour une pyramide faite seulement de ce minerai",
   "radiantbeacons.configuration.ironRangeBonus": "Fer : portée en plus",
@@ -36,5 +36,7 @@
   "radiantbeacons.configuration.netheriteThreshold": "Netherite : part nécessaire",
   "radiantbeacons.configuration.netheriteThreshold.tooltip": "Part de netherite nécessaire pour débloquer les effets de la netherite (0,2 = 20 %)",
   "radiantbeacons.beacon.netherite": "Netherite",
-  "radiantbeacons.beacon.netherite_locked": "Il faut %s %% de netherite dans la pyramide"
+  "radiantbeacons.beacon.netherite_locked": "Il faut %s %% de netherite dans la pyramide",
+  "radiantbeacons.preview.range": "Balise niveau %s · Portée : %s blocs",
+  "radiantbeacons.preview.area": "Effets de zone actifs"
 }

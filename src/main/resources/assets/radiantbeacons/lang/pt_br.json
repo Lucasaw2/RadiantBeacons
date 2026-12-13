@@ -14,7 +14,7 @@
   "radiantbeacons.configuration.villagerDiscounts": "Descontos de aldeões",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Aldeões no alcance do sinalizador vendem mais barato",
   "radiantbeacons.configuration.rangePreview": "Prévia do alcance",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra o alcance do sinalizador quando você olha para ele",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra o alcance do sinalizador (uma moldura no mundo, nível e alcance acima da barra de itens) quando você olha para ele",
   "radiantbeacons.configuration.bonusStrength": "Força dos bônus",
   "radiantbeacons.configuration.bonusStrength.tooltip": "Força do bônus de cada minério, para uma pirâmide feita só desse minério",
   "radiantbeacons.configuration.ironRangeBonus": "Ferro: alcance extra",
@@ -36,5 +36,7 @@
   "radiantbeacons.configuration.netheriteThreshold": "Netherite: parte necessária",
   "radiantbeacons.configuration.netheriteThreshold.tooltip": "Parte de netherite necessária para desbloquear os efeitos de netherite (0,2 = 20%)",
   "radiantbeacons.beacon.netherite": "Netherite",
-  "radiantbeacons.beacon.netherite_locked": "Precisa de %s%% de netherite na pirâmide"
+  "radiantbeacons.beacon.netherite_locked": "Precisa de %s%% de netherite na pirâmide",
+  "radiantbeacons.preview.range": "Sinalizador nível %s · Alcance: %s blocos",
+  "radiantbeacons.preview.area": "Efeitos de área ativos"
 }

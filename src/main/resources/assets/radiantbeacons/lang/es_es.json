@@ -14,7 +14,7 @@
   "radiantbeacons.configuration.villagerDiscounts": "Descuentos de aldeanos",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Los aldeanos en el alcance del faro venden más barato",
   "radiantbeacons.configuration.rangePreview": "Vista previa del alcance",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Muestra el alcance del faro cuando lo miras",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Muestra el alcance del faro (un marco en el mundo, nivel y alcance encima de la barra rápida) cuando lo miras",
   "radiantbeacons.configuration.bonusStrength": "Fuerza de las bonificaciones",
   "radiantbeacons.configuration.bonusStrength.tooltip": "Fuerza de la bonificación de cada mineral, para una pirámide hecha solo de ese mineral",
   "radiantbeacons.configuration.ironRangeBonus": "Hierro: alcance extra",
@@ -36,5 +36,7 @@
   "radiantbeacons.configuration.netheriteThreshold": "Netherita: parte necesaria",
   "radiantbeacons.configuration.netheriteThreshold.tooltip": "Parte de netherita necesaria para desbloquear los efectos de netherita (0,2 = 20 %)",
   "radiantbeacons.beacon.netherite": "Netherita",
-  "radiantbeacons.beacon.netherite_locked": "Necesita un %s %% de netherita en la pirámide"
+  "radiantbeacons.beacon.netherite_locked": "Necesita un %s %% de netherita en la pirámide",
+  "radiantbeacons.preview.range": "Faro nivel %s · Alcance: %s bloques",
+  "radiantbeacons.preview.area": "Efectos de zona activos"
 }

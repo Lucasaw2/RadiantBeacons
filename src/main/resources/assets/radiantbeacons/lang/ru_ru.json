@@ -14,7 +14,7 @@
   "radiantbeacons.configuration.villagerDiscounts": "Скидки у жителей",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Жители в радиусе маяка продают дешевле",
   "radiantbeacons.configuration.rangePreview": "Предпросмотр радиуса",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Показывает радиус маяка, когда вы на него смотрите",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Показывает радиус маяка (рамка в мире, уровень и радиус над панелью быстрого доступа), когда вы на него смотрите",
   "radiantbeacons.configuration.bonusStrength": "Сила бонусов",
   "radiantbeacons.configuration.bonusStrength.tooltip": "Сила бонуса каждого минерала для пирамиды только из этого минерала",
   "radiantbeacons.configuration.ironRangeBonus": "Железо: доп. радиус",
@@ -36,5 +36,7 @@
   "radiantbeacons.configuration.netheriteThreshold": "Незерит: нужная доля",
   "radiantbeacons.configuration.netheriteThreshold.tooltip": "Доля незерита, нужная для эффектов незерита (0,2 = 20%)",
   "radiantbeacons.beacon.netherite": "Незерит",
-  "radiantbeacons.beacon.netherite_locked": "Нужно %s%% незерита в пирамиде"
+  "radiantbeacons.beacon.netherite_locked": "Нужно %s%% незерита в пирамиде",
+  "radiantbeacons.preview.range": "Маяк, уровень %s · Радиус: %s блоков",
+  "radiantbeacons.preview.area": "Эффекты области активны"
 }
