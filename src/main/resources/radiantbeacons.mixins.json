@@ -10,7 +10,9 @@
     "ServerLevelMixin",
     "VillagerMixin"
   ],
-  "client": [],
+  "client": [
+    "client.BeaconScreenMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

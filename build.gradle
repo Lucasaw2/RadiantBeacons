@@ -42,6 +42,15 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        // Plays the game by itself: opens the beacon screen for real, checks it and takes screenshots (runs/autotest)
+        clientAutoTest {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('runs/autotest')
+            systemProperty 'radiantbeacons.autotest', 'true'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+
         server {
             server()
             programArgument '--nogui'
