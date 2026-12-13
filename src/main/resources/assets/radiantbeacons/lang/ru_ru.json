@@ -14,5 +14,15 @@
   "radiantbeacons.configuration.villagerDiscounts": "Скидки у жителей",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Жители в радиусе маяка продают дешевле",
   "radiantbeacons.configuration.rangePreview": "Предпросмотр радиуса",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Показывает радиус маяка, когда вы на него смотрите"
+  "radiantbeacons.configuration.rangePreview.tooltip": "Показывает радиус маяка, когда вы на него смотрите",
+  "radiantbeacons.configuration.bonusStrength": "Сила бонусов",
+  "radiantbeacons.configuration.bonusStrength.tooltip": "Сила бонуса каждого минерала для пирамиды только из этого минерала",
+  "radiantbeacons.configuration.ironRangeBonus": "Железо: доп. радиус",
+  "radiantbeacons.configuration.ironRangeBonus.tooltip": "Дополнительный радиус для пирамиды целиком из железа (0,5 = +50%)",
+  "radiantbeacons.configuration.goldExtraSeconds": "Золото: доп. секунды",
+  "radiantbeacons.configuration.goldExtraSeconds.tooltip": "На сколько секунд дольше действуют эффекты после выхода из радиуса, для пирамиды целиком из золота",
+  "radiantbeacons.configuration.diamondThreshold": "Алмаз: нужная доля",
+  "radiantbeacons.configuration.diamondThreshold.tooltip": "Доля алмазов, нужная для усиления основного эффекта (0,5 = половина пирамиды)",
+  "radiantbeacons.configuration.diamondExtraLevels": "Алмаз: доп. уровни",
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Уровни, добавляемые к основному эффекту (1 = Скорость II становится Скоростью III)"
 }

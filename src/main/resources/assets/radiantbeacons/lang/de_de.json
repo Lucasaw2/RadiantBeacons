@@ -14,5 +14,15 @@
   "radiantbeacons.configuration.villagerDiscounts": "Dorfbewohner-Rabatte",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Dorfbewohner im Bereich des Leuchtfeuers verkaufen günstiger",
   "radiantbeacons.configuration.rangePreview": "Reichweitenvorschau",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Zeigt die Reichweite des Leuchtfeuers, wenn du es ansiehst"
+  "radiantbeacons.configuration.rangePreview.tooltip": "Zeigt die Reichweite des Leuchtfeuers, wenn du es ansiehst",
+  "radiantbeacons.configuration.bonusStrength": "Bonusstärke",
+  "radiantbeacons.configuration.bonusStrength.tooltip": "Stärke des Bonus jedes Minerals, für eine Pyramide nur aus diesem Mineral",
+  "radiantbeacons.configuration.ironRangeBonus": "Eisen: zusätzliche Reichweite",
+  "radiantbeacons.configuration.ironRangeBonus.tooltip": "Zusätzliche Reichweite für eine reine Eisenpyramide (0,5 = +50 %)",
+  "radiantbeacons.configuration.goldExtraSeconds": "Gold: zusätzliche Sekunden",
+  "radiantbeacons.configuration.goldExtraSeconds.tooltip": "Sekunden, die die Effekte nach dem Verlassen des Bereichs länger anhalten, für eine reine Goldpyramide",
+  "radiantbeacons.configuration.diamondThreshold": "Diamant: nötiger Anteil",
+  "radiantbeacons.configuration.diamondThreshold.tooltip": "Nötiger Diamantanteil, um den Primäreffekt zu verstärken (0,5 = die Hälfte der Pyramide)",
+  "radiantbeacons.configuration.diamondExtraLevels": "Diamant: zusätzliche Stufen",
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Zusätzliche Stufen für den Primäreffekt (1 = Schnelligkeit II wird Schnelligkeit III)"
 }

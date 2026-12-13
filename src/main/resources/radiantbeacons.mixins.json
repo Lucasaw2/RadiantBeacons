@@ -3,7 +3,9 @@
   "minVersion": "0.8",
   "package": "io.github.lucasaw2.radiantbeacons.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "BeaconBlockEntityMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1

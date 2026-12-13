@@ -14,5 +14,15 @@
   "radiantbeacons.configuration.villagerDiscounts": "Villager discounts",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Villagers in the beacon's range sell for less",
   "radiantbeacons.configuration.rangePreview": "Range preview",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Show the beacon's range when you look at it"
+  "radiantbeacons.configuration.rangePreview.tooltip": "Show the beacon's range when you look at it",
+  "radiantbeacons.configuration.bonusStrength": "Bonus strength",
+  "radiantbeacons.configuration.bonusStrength.tooltip": "How strong each mineral's bonus is, for a pyramid made only of that mineral",
+  "radiantbeacons.configuration.ironRangeBonus": "Iron: extra range",
+  "radiantbeacons.configuration.ironRangeBonus.tooltip": "Extra range for a full iron pyramid (0.5 = +50%)",
+  "radiantbeacons.configuration.goldExtraSeconds": "Gold: extra seconds",
+  "radiantbeacons.configuration.goldExtraSeconds.tooltip": "Extra seconds the effects last after leaving the range, for a full gold pyramid",
+  "radiantbeacons.configuration.diamondThreshold": "Diamond: share needed",
+  "radiantbeacons.configuration.diamondThreshold.tooltip": "Share of diamond needed to make the primary effect stronger (0.5 = half of the pyramid)",
+  "radiantbeacons.configuration.diamondExtraLevels": "Diamond: extra levels",
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Extra levels given to the primary effect (1 = Speed II becomes Speed III)"
 }

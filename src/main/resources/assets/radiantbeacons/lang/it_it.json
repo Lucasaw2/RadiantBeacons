@@ -14,5 +14,15 @@
   "radiantbeacons.configuration.villagerDiscounts": "Sconti dei villici",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "I villici nel raggio del faro vendono a meno",
   "radiantbeacons.configuration.rangePreview": "Anteprima del raggio",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra il raggio del faro quando lo guardi"
+  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra il raggio del faro quando lo guardi",
+  "radiantbeacons.configuration.bonusStrength": "Forza dei bonus",
+  "radiantbeacons.configuration.bonusStrength.tooltip": "Forza del bonus di ogni minerale, per una piramide fatta solo di quel minerale",
+  "radiantbeacons.configuration.ironRangeBonus": "Ferro: raggio extra",
+  "radiantbeacons.configuration.ironRangeBonus.tooltip": "Raggio extra per una piramide tutta di ferro (0,5 = +50%)",
+  "radiantbeacons.configuration.goldExtraSeconds": "Oro: secondi extra",
+  "radiantbeacons.configuration.goldExtraSeconds.tooltip": "Secondi in più in cui gli effetti durano dopo l'uscita dal raggio, per una piramide tutta d'oro",
+  "radiantbeacons.configuration.diamondThreshold": "Diamante: parte necessaria",
+  "radiantbeacons.configuration.diamondThreshold.tooltip": "Parte di diamante necessaria per potenziare l'effetto principale (0,5 = metà della piramide)",
+  "radiantbeacons.configuration.diamondExtraLevels": "Diamante: livelli extra",
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Livelli aggiunti all'effetto principale (1 = Velocità II diventa Velocità III)"
 }

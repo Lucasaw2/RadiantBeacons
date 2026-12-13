@@ -14,5 +14,15 @@
   "radiantbeacons.configuration.villagerDiscounts": "村民折扣",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "信标范围内的村民出售价格更低",
   "radiantbeacons.configuration.rangePreview": "范围预览",
-  "radiantbeacons.configuration.rangePreview.tooltip": "注视信标时显示其范围"
+  "radiantbeacons.configuration.rangePreview.tooltip": "注视信标时显示其范围",
+  "radiantbeacons.configuration.bonusStrength": "加成强度",
+  "radiantbeacons.configuration.bonusStrength.tooltip": "每种矿物的加成强度（以全部由该矿物构成的金字塔计）",
+  "radiantbeacons.configuration.ironRangeBonus": "铁：额外范围",
+  "radiantbeacons.configuration.ironRangeBonus.tooltip": "全铁金字塔的额外范围（0.5 = +50%）",
+  "radiantbeacons.configuration.goldExtraSeconds": "金：额外秒数",
+  "radiantbeacons.configuration.goldExtraSeconds.tooltip": "离开范围后效果额外持续的秒数（以全金金字塔计）",
+  "radiantbeacons.configuration.diamondThreshold": "钻石：所需比例",
+  "radiantbeacons.configuration.diamondThreshold.tooltip": "增强主效果所需的钻石比例（0.5 = 金字塔的一半）",
+  "radiantbeacons.configuration.diamondExtraLevels": "钻石：额外等级",
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "主效果增加的等级（1 = 速度 II 变为速度 III）"
 }

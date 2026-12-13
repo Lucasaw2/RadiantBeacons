@@ -14,5 +14,15 @@
   "radiantbeacons.configuration.villagerDiscounts": "Réductions chez les villageois",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Les villageois dans la portée de la balise vendent moins cher",
   "radiantbeacons.configuration.rangePreview": "Aperçu de la portée",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Affiche la portée de la balise quand vous la regardez"
+  "radiantbeacons.configuration.rangePreview.tooltip": "Affiche la portée de la balise quand vous la regardez",
+  "radiantbeacons.configuration.bonusStrength": "Force des bonus",
+  "radiantbeacons.configuration.bonusStrength.tooltip": "Force du bonus de chaque minerai, pour une pyramide faite seulement de ce minerai",
+  "radiantbeacons.configuration.ironRangeBonus": "Fer : portée en plus",
+  "radiantbeacons.configuration.ironRangeBonus.tooltip": "Portée en plus pour une pyramide toute en fer (0,5 = +50 %)",
+  "radiantbeacons.configuration.goldExtraSeconds": "Or : secondes en plus",
+  "radiantbeacons.configuration.goldExtraSeconds.tooltip": "Secondes pendant lesquelles les effets durent en plus après la sortie de la zone, pour une pyramide toute en or",
+  "radiantbeacons.configuration.diamondThreshold": "Diamant : part nécessaire",
+  "radiantbeacons.configuration.diamondThreshold.tooltip": "Part de diamant nécessaire pour renforcer l'effet principal (0,5 = la moitié de la pyramide)",
+  "radiantbeacons.configuration.diamondExtraLevels": "Diamant : niveaux en plus",
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Niveaux ajoutés à l'effet principal (1 = Vitesse II devient Vitesse III)"
 }

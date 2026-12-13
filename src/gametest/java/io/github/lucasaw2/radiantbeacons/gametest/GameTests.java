@@ -41,6 +41,7 @@ public final class GameTests {
         if (!loaded) {
             loaded = true;
             BeaconBaseTests.init();
+            MineralBonusTests.init();
         }
     }
 

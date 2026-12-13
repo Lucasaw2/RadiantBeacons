@@ -14,5 +14,15 @@
   "radiantbeacons.configuration.villagerDiscounts": "Знижки в селян",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Селяни в радіусі маяка продають дешевше",
   "radiantbeacons.configuration.rangePreview": "Попередній перегляд радіуса",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Показує радіус маяка, коли ви на нього дивитеся"
+  "radiantbeacons.configuration.rangePreview.tooltip": "Показує радіус маяка, коли ви на нього дивитеся",
+  "radiantbeacons.configuration.bonusStrength": "Сила бонусів",
+  "radiantbeacons.configuration.bonusStrength.tooltip": "Сила бонусу кожного мінералу для піраміди лише з цього мінералу",
+  "radiantbeacons.configuration.ironRangeBonus": "Залізо: дод. радіус",
+  "radiantbeacons.configuration.ironRangeBonus.tooltip": "Додатковий радіус для піраміди повністю із заліза (0,5 = +50%)",
+  "radiantbeacons.configuration.goldExtraSeconds": "Золото: дод. секунди",
+  "radiantbeacons.configuration.goldExtraSeconds.tooltip": "На скільки секунд довше діють ефекти після виходу з радіуса, для піраміди повністю із золота",
+  "radiantbeacons.configuration.diamondThreshold": "Алмаз: потрібна частка",
+  "radiantbeacons.configuration.diamondThreshold.tooltip": "Частка алмазів, потрібна для посилення основного ефекту (0,5 = половина піраміди)",
+  "radiantbeacons.configuration.diamondExtraLevels": "Алмаз: дод. рівні",
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Рівні, що додаються до основного ефекту (1 = Швидкість II стає Швидкістю III)"
 }

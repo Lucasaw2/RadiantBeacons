@@ -14,5 +14,15 @@
   "radiantbeacons.configuration.villagerDiscounts": "Descuentos de aldeanos",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Los aldeanos en el alcance del faro venden más barato",
   "radiantbeacons.configuration.rangePreview": "Vista previa del alcance",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Muestra el alcance del faro cuando lo miras"
+  "radiantbeacons.configuration.rangePreview.tooltip": "Muestra el alcance del faro cuando lo miras",
+  "radiantbeacons.configuration.bonusStrength": "Fuerza de las bonificaciones",
+  "radiantbeacons.configuration.bonusStrength.tooltip": "Fuerza de la bonificación de cada mineral, para una pirámide hecha solo de ese mineral",
+  "radiantbeacons.configuration.ironRangeBonus": "Hierro: alcance extra",
+  "radiantbeacons.configuration.ironRangeBonus.tooltip": "Alcance extra para una pirámide toda de hierro (0,5 = +50 %)",
+  "radiantbeacons.configuration.goldExtraSeconds": "Oro: segundos extra",
+  "radiantbeacons.configuration.goldExtraSeconds.tooltip": "Segundos extra que duran los efectos al salir del alcance, para una pirámide toda de oro",
+  "radiantbeacons.configuration.diamondThreshold": "Diamante: parte necesaria",
+  "radiantbeacons.configuration.diamondThreshold.tooltip": "Parte de diamante necesaria para reforzar el efecto principal (0,5 = la mitad de la pirámide)",
+  "radiantbeacons.configuration.diamondExtraLevels": "Diamante: niveles extra",
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Niveles añadidos al efecto principal (1 = Velocidad II pasa a Velocidad III)"
 }

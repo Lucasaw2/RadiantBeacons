@@ -14,5 +14,15 @@
   "radiantbeacons.configuration.villagerDiscounts": "Descontos de aldeões",
   "radiantbeacons.configuration.villagerDiscounts.tooltip": "Aldeões no alcance do sinalizador vendem mais barato",
   "radiantbeacons.configuration.rangePreview": "Prévia do alcance",
-  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra o alcance do sinalizador quando você olha para ele"
+  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra o alcance do sinalizador quando você olha para ele",
+  "radiantbeacons.configuration.bonusStrength": "Força dos bônus",
+  "radiantbeacons.configuration.bonusStrength.tooltip": "Força do bônus de cada minério, para uma pirâmide feita só desse minério",
+  "radiantbeacons.configuration.ironRangeBonus": "Ferro: alcance extra",
+  "radiantbeacons.configuration.ironRangeBonus.tooltip": "Alcance extra para uma pirâmide toda de ferro (0,5 = +50%)",
+  "radiantbeacons.configuration.goldExtraSeconds": "Ouro: segundos extras",
+  "radiantbeacons.configuration.goldExtraSeconds.tooltip": "Segundos extras que os efeitos duram após sair do alcance, para uma pirâmide toda de ouro",
+  "radiantbeacons.configuration.diamondThreshold": "Diamante: parte necessária",
+  "radiantbeacons.configuration.diamondThreshold.tooltip": "Parte de diamante necessária para fortalecer o efeito principal (0,5 = metade da pirâmide)",
+  "radiantbeacons.configuration.diamondExtraLevels": "Diamante: níveis extras",
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Níveis adicionados ao efeito principal (1 = Velocidade II vira Velocidade III)"
 }

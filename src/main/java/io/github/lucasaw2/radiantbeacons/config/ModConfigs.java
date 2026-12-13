@@ -10,6 +10,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  *     (a world can override it with &lt;world&gt;/serverconfig/radiantbeacons-synced.toml)</li>
  * </ul>
  * Every feature of the mod has an on/off switch here, so modpacks can keep only what they want.
+ * <p>
+ * Porting note: the rest of the mod only reads the config through the static methods at the bottom, so a Fabric
+ * version only needs to rewrite this class.
  */
 public final class ModConfigs {
     public static final ModConfigSpec CLIENT_SPEC;
@@ -24,6 +27,12 @@ public final class ModConfigs {
     public static final ModConfigSpec.BooleanValue NO_MONSTER_SPAWNS;
     public static final ModConfigSpec.BooleanValue FASTER_CROPS;
     public static final ModConfigSpec.BooleanValue VILLAGER_DISCOUNTS;
+
+    // Mineral bonuses (numbers)
+    public static final ModConfigSpec.DoubleValue IRON_RANGE_BONUS;
+    public static final ModConfigSpec.IntValue GOLD_EXTRA_SECONDS;
+    public static final ModConfigSpec.DoubleValue DIAMOND_THRESHOLD;
+    public static final ModConfigSpec.IntValue DIAMOND_EXTRA_LEVELS;
 
     static {
         var client = new ModConfigSpec.Builder();
@@ -53,9 +62,46 @@ public final class ModConfigs {
                 .comment("Villagers in the beacon's range sell for less")
                 .define("villagerDiscounts", true);
         common.pop(2);
+
+        common.comment("Strength of each mineral's bonus. A pyramid made of several minerals gets each bonus",
+                "in proportion to the mineral's share (a pyramid with 40% iron gets 40% of the iron bonus).")
+                .push("bonusStrength");
+        IRON_RANGE_BONUS = common
+                .comment("Iron: extra range for a full iron pyramid (0.5 = +50%)")
+                .defineInRange("ironRangeBonus", 0.5, 0.0, 5.0);
+        GOLD_EXTRA_SECONDS = common
+                .comment("Gold: extra seconds the effects last after leaving the range, for a full gold pyramid")
+                .defineInRange("goldExtraSeconds", 60, 0, 3600);
+        DIAMOND_THRESHOLD = common
+                .comment("Diamond: share of the pyramid needed to make the primary effect stronger (0.5 = half)")
+                .defineInRange("diamondThreshold", 0.5, 0.0, 1.0);
+        DIAMOND_EXTRA_LEVELS = common
+                .comment("Diamond: extra levels given to the primary effect (1 = Speed II becomes Speed III)")
+                .defineInRange("diamondExtraLevels", 1, 0, 3);
+        common.pop();
         COMMON_SPEC = common.build();
     }
 
     private ModConfigs() {
+    }
+
+    public static boolean mineralBonuses() {
+        return MINERAL_BONUSES.getAsBoolean();
+    }
+
+    public static double ironRangeBonus() {
+        return IRON_RANGE_BONUS.getAsDouble();
+    }
+
+    public static int goldExtraSeconds() {
+        return GOLD_EXTRA_SECONDS.getAsInt();
+    }
+
+    public static double diamondThreshold() {
+        return DIAMOND_THRESHOLD.getAsDouble();
+    }
+
+    public static int diamondExtraLevels() {
+        return DIAMOND_EXTRA_LEVELS.getAsInt();
     }
 }
