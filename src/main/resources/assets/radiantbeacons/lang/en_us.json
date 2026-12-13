@@ -24,5 +24,11 @@
   "radiantbeacons.configuration.diamondThreshold": "Diamond: share needed",
   "radiantbeacons.configuration.diamondThreshold.tooltip": "Share of diamond needed to make the primary effect stronger (0.5 = half of the pyramid)",
   "radiantbeacons.configuration.diamondExtraLevels": "Diamond: extra levels",
-  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Extra levels given to the primary effect (1 = Speed II becomes Speed III)"
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Extra levels given to the primary effect (1 = Speed II becomes Speed III)",
+  "radiantbeacons.configuration.cropGrowthBonus": "Crops: extra growth",
+  "radiantbeacons.configuration.cropGrowthBonus.tooltip": "Extra growth in the zone (1.0 = twice as fast, 0.5 = 50% faster)",
+  "radiantbeacons.configuration.villagerDiscount": "Villagers: discount",
+  "radiantbeacons.configuration.villagerDiscount.tooltip": "Share of the price taken off in the zone (0.2 = 20%)",
+  "radiantbeacons.configuration.emeraldAreaBonus": "Emerald: area effect strength",
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Extra strength of the area effects for a full emerald pyramid (1.0 = twice as strong)"
 }

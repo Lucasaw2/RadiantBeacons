@@ -26,9 +26,9 @@ public final class FifthLayerTests {
         GameTests.add("disabled_fifth_layer_stops_at_level_4", FifthLayerTests::disabled);
     }
 
-    /** A real beacon on 5 layers of emerald: level 5, and its effect lasts 19 s (level 4: 17 s). */
+    /** A real beacon on 5 layers of iron: level 5, and its effect lasts 19 s (level 4: 17 s). */
     private static void levelFive(GameTestHelper helper) {
-        pyramid(helper, 5, Blocks.EMERALD_BLOCK);
+        pyramid(helper, 5, Blocks.IRON_BLOCK);
         setPrimary(helper, MobEffects.JUMP_BOOST);
         ServerPlayer player = playerAt(helper, BEACON.offset(3, 1, -3));
         helper.succeedWhen(() -> {

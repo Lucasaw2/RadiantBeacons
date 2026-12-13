@@ -24,5 +24,11 @@
   "radiantbeacons.configuration.diamondThreshold": "钻石：所需比例",
   "radiantbeacons.configuration.diamondThreshold.tooltip": "增强主效果所需的钻石比例（0.5 = 金字塔的一半）",
   "radiantbeacons.configuration.diamondExtraLevels": "钻石：额外等级",
-  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "主效果增加的等级（1 = 速度 II 变为速度 III）"
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "主效果增加的等级（1 = 速度 II 变为速度 III）",
+  "radiantbeacons.configuration.cropGrowthBonus": "作物：额外生长",
+  "radiantbeacons.configuration.cropGrowthBonus.tooltip": "区域内的额外生长（1.0 = 两倍速度，0.5 = 快 50%）",
+  "radiantbeacons.configuration.villagerDiscount": "村民：折扣",
+  "radiantbeacons.configuration.villagerDiscount.tooltip": "区域内价格减免的比例（0.2 = 20%）",
+  "radiantbeacons.configuration.emeraldAreaBonus": "绿宝石：区域效果强度",
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "全绿宝石金字塔时区域效果的额外强度（1.0 = 两倍强度）"
 }

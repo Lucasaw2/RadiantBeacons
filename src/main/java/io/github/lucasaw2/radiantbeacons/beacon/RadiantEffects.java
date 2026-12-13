@@ -35,11 +35,11 @@ public final class RadiantEffects {
     }
 
     public static void apply(Level level, BlockPos beacon, int levels,
-                             @Nullable Holder<MobEffect> primary, @Nullable Holder<MobEffect> secondary) {
+                             @Nullable Holder<MobEffect> primary, @Nullable Holder<MobEffect> secondary, MineralShares shares) {
         if (level.isClientSide() || primary == null) {
             return;
         }
-        BeaconBonuses bonuses = BeaconBonuses.of(PyramidScan.scan(level, beacon, levels));
+        BeaconBonuses bonuses = BeaconBonuses.of(shares);
         List<Player> players = level.getEntitiesOfClass(Player.class, area(level, beacon, range(levels, bonuses)));
 
         int duration = (9 + levels * 2) * 20 + bonuses.extraDurationTicks();

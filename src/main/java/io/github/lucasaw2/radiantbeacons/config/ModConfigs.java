@@ -33,6 +33,11 @@ public final class ModConfigs {
     public static final ModConfigSpec.IntValue GOLD_EXTRA_SECONDS;
     public static final ModConfigSpec.DoubleValue DIAMOND_THRESHOLD;
     public static final ModConfigSpec.IntValue DIAMOND_EXTRA_LEVELS;
+    public static final ModConfigSpec.DoubleValue EMERALD_AREA_BONUS;
+
+    // Area effects (numbers)
+    public static final ModConfigSpec.DoubleValue CROP_GROWTH_BONUS;
+    public static final ModConfigSpec.DoubleValue VILLAGER_DISCOUNT;
 
     static {
         var client = new ModConfigSpec.Builder();
@@ -61,6 +66,12 @@ public final class ModConfigs {
         VILLAGER_DISCOUNTS = common
                 .comment("Villagers in the beacon's range sell for less")
                 .define("villagerDiscounts", true);
+        CROP_GROWTH_BONUS = common
+                .comment("Faster crops: extra growth in the zone (1.0 = twice as fast, 0.5 = 50% faster)")
+                .defineInRange("cropGrowthBonus", 1.0, 0.0, 10.0);
+        VILLAGER_DISCOUNT = common
+                .comment("Villager discounts: share of the price taken off in the zone (0.2 = 20%)")
+                .defineInRange("villagerDiscount", 0.2, 0.0, 0.9);
         common.pop(2);
 
         common.comment("Strength of each mineral's bonus. A pyramid made of several minerals gets each bonus",
@@ -78,6 +89,10 @@ public final class ModConfigs {
         DIAMOND_EXTRA_LEVELS = common
                 .comment("Diamond: extra levels given to the primary effect (1 = Speed II becomes Speed III)")
                 .defineInRange("diamondExtraLevels", 1, 0, 3);
+        EMERALD_AREA_BONUS = common
+                .comment("Emerald: extra strength of the area effects for a full emerald pyramid",
+                        "(1.0 = twice as strong: crops 3 times as fast instead of 2, 40% discount instead of 20%)")
+                .defineInRange("emeraldAreaBonus", 1.0, 0.0, 5.0);
         common.pop();
         COMMON_SPEC = common.build();
     }
@@ -107,5 +122,29 @@ public final class ModConfigs {
 
     public static boolean fifthLayer() {
         return FIFTH_LAYER.getAsBoolean();
+    }
+
+    public static boolean noMonsterSpawns() {
+        return NO_MONSTER_SPAWNS.getAsBoolean();
+    }
+
+    public static boolean fasterCrops() {
+        return FASTER_CROPS.getAsBoolean();
+    }
+
+    public static boolean villagerDiscounts() {
+        return VILLAGER_DISCOUNTS.getAsBoolean();
+    }
+
+    public static double cropGrowthBonus() {
+        return CROP_GROWTH_BONUS.getAsDouble();
+    }
+
+    public static double villagerDiscount() {
+        return VILLAGER_DISCOUNT.getAsDouble();
+    }
+
+    public static double emeraldAreaBonus() {
+        return EMERALD_AREA_BONUS.getAsDouble();
     }
 }

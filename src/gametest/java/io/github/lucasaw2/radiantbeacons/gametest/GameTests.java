@@ -43,6 +43,7 @@ public final class GameTests {
             BeaconBaseTests.init();
             MineralBonusTests.init();
             FifthLayerTests.init();
+            AreaEffectTests.init();
         }
     }
 

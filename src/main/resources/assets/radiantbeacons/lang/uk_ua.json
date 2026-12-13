@@ -24,5 +24,11 @@
   "radiantbeacons.configuration.diamondThreshold": "Алмаз: потрібна частка",
   "radiantbeacons.configuration.diamondThreshold.tooltip": "Частка алмазів, потрібна для посилення основного ефекту (0,5 = половина піраміди)",
   "radiantbeacons.configuration.diamondExtraLevels": "Алмаз: дод. рівні",
-  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Рівні, що додаються до основного ефекту (1 = Швидкість II стає Швидкістю III)"
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Рівні, що додаються до основного ефекту (1 = Швидкість II стає Швидкістю III)",
+  "radiantbeacons.configuration.cropGrowthBonus": "Рослини: дод. ріст",
+  "radiantbeacons.configuration.cropGrowthBonus.tooltip": "Додатковий ріст в області (1,0 = вдвічі швидше, 0,5 = на 50% швидше)",
+  "radiantbeacons.configuration.villagerDiscount": "Селяни: знижка",
+  "radiantbeacons.configuration.villagerDiscount.tooltip": "Частка ціни, що знімається в області (0,2 = 20%)",
+  "radiantbeacons.configuration.emeraldAreaBonus": "Смарагд: сила ефектів області",
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Додаткова сила ефектів області для піраміди повністю зі смарагдів (1,0 = вдвічі сильніші)"
 }

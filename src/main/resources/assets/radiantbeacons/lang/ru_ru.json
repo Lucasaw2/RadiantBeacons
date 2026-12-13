@@ -24,5 +24,11 @@
   "radiantbeacons.configuration.diamondThreshold": "Алмаз: нужная доля",
   "radiantbeacons.configuration.diamondThreshold.tooltip": "Доля алмазов, нужная для усиления основного эффекта (0,5 = половина пирамиды)",
   "radiantbeacons.configuration.diamondExtraLevels": "Алмаз: доп. уровни",
-  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Уровни, добавляемые к основному эффекту (1 = Скорость II становится Скоростью III)"
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Уровни, добавляемые к основному эффекту (1 = Скорость II становится Скоростью III)",
+  "radiantbeacons.configuration.cropGrowthBonus": "Растения: доп. рост",
+  "radiantbeacons.configuration.cropGrowthBonus.tooltip": "Дополнительный рост в области (1,0 = вдвое быстрее, 0,5 = на 50% быстрее)",
+  "radiantbeacons.configuration.villagerDiscount": "Жители: скидка",
+  "radiantbeacons.configuration.villagerDiscount.tooltip": "Доля цены, снимаемая в области (0,2 = 20%)",
+  "radiantbeacons.configuration.emeraldAreaBonus": "Изумруд: сила эффектов области",
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Дополнительная сила эффектов области для пирамиды целиком из изумрудов (1,0 = вдвое сильнее)"
 }

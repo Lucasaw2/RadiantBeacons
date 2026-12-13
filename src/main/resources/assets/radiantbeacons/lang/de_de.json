@@ -24,5 +24,11 @@
   "radiantbeacons.configuration.diamondThreshold": "Diamant: nötiger Anteil",
   "radiantbeacons.configuration.diamondThreshold.tooltip": "Nötiger Diamantanteil, um den Primäreffekt zu verstärken (0,5 = die Hälfte der Pyramide)",
   "radiantbeacons.configuration.diamondExtraLevels": "Diamant: zusätzliche Stufen",
-  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Zusätzliche Stufen für den Primäreffekt (1 = Schnelligkeit II wird Schnelligkeit III)"
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Zusätzliche Stufen für den Primäreffekt (1 = Schnelligkeit II wird Schnelligkeit III)",
+  "radiantbeacons.configuration.cropGrowthBonus": "Pflanzen: zusätzliches Wachstum",
+  "radiantbeacons.configuration.cropGrowthBonus.tooltip": "Zusätzliches Wachstum im Bereich (1,0 = doppelt so schnell, 0,5 = 50 % schneller)",
+  "radiantbeacons.configuration.villagerDiscount": "Dorfbewohner: Rabatt",
+  "radiantbeacons.configuration.villagerDiscount.tooltip": "Anteil des Preises, der im Bereich abgezogen wird (0,2 = 20 %)",
+  "radiantbeacons.configuration.emeraldAreaBonus": "Smaragd: Stärke der Gebietseffekte",
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Zusätzliche Stärke der Gebietseffekte für eine reine Smaragdpyramide (1,0 = doppelt so stark)"
 }

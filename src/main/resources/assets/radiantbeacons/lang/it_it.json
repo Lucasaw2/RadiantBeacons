@@ -24,5 +24,11 @@
   "radiantbeacons.configuration.diamondThreshold": "Diamante: parte necessaria",
   "radiantbeacons.configuration.diamondThreshold.tooltip": "Parte di diamante necessaria per potenziare l'effetto principale (0,5 = metà della piramide)",
   "radiantbeacons.configuration.diamondExtraLevels": "Diamante: livelli extra",
-  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Livelli aggiunti all'effetto principale (1 = Velocità II diventa Velocità III)"
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Livelli aggiunti all'effetto principale (1 = Velocità II diventa Velocità III)",
+  "radiantbeacons.configuration.cropGrowthBonus": "Colture: crescita extra",
+  "radiantbeacons.configuration.cropGrowthBonus.tooltip": "Crescita extra nella zona (1,0 = due volte più veloce, 0,5 = 50% più veloce)",
+  "radiantbeacons.configuration.villagerDiscount": "Villici: sconto",
+  "radiantbeacons.configuration.villagerDiscount.tooltip": "Parte del prezzo tolta nella zona (0,2 = 20%)",
+  "radiantbeacons.configuration.emeraldAreaBonus": "Smeraldo: forza degli effetti d'area",
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Forza extra degli effetti d'area per una piramide tutta di smeraldo (1,0 = due volte più forti)"
 }

@@ -10,3 +10,9 @@
   Metals and gems from other mods count through the `c:storage_blocks/*` tags (steel, silver, ruby...).
 - 5th pyramid layer: an 11x11 layer under a full pyramid gives level 5, with a base range of 60 blocks and longer
   effects. Level 5 is the level that will unlock the area effects.
+- Area effects of a level-5 beacon, in its whole range (each one can be turned off):
+  - no monster spawns (natural spawns only: spawners and spawn eggs still work),
+  - faster plants: crops, saplings, sugar cane, cactus, bamboo, berries, nether wart, cocoa, vines... grow twice as
+    fast (block tag `radiantbeacons:area_growth`, modded crops through `c:crops`),
+  - villager discounts: 20% off every trade.
+- Emerald makes the area effects stronger: a full emerald pyramid makes plants grow 3 times as fast and gives 40% off.

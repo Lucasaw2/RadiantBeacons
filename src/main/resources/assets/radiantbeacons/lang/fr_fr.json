@@ -24,5 +24,11 @@
   "radiantbeacons.configuration.diamondThreshold": "Diamant : part nécessaire",
   "radiantbeacons.configuration.diamondThreshold.tooltip": "Part de diamant nécessaire pour renforcer l'effet principal (0,5 = la moitié de la pyramide)",
   "radiantbeacons.configuration.diamondExtraLevels": "Diamant : niveaux en plus",
-  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Niveaux ajoutés à l'effet principal (1 = Vitesse II devient Vitesse III)"
+  "radiantbeacons.configuration.diamondExtraLevels.tooltip": "Niveaux ajoutés à l'effet principal (1 = Vitesse II devient Vitesse III)",
+  "radiantbeacons.configuration.cropGrowthBonus": "Cultures : pousse en plus",
+  "radiantbeacons.configuration.cropGrowthBonus.tooltip": "Pousse en plus dans la zone (1,0 = deux fois plus vite, 0,5 = 50 % plus vite)",
+  "radiantbeacons.configuration.villagerDiscount": "Villageois : réduction",
+  "radiantbeacons.configuration.villagerDiscount.tooltip": "Part du prix retirée dans la zone (0,2 = 20 %)",
+  "radiantbeacons.configuration.emeraldAreaBonus": "Émeraude : force des effets de zone",
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Force en plus des effets de zone pour une pyramide toute en émeraude (1,0 = deux fois plus forts)"
 }
