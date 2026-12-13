@@ -44,6 +44,7 @@ public final class GameTests {
             MineralBonusTests.init();
             FifthLayerTests.init();
             AreaEffectTests.init();
+            NetheriteTests.init();
         }
     }
 

@@ -30,5 +30,11 @@
   "radiantbeacons.configuration.villagerDiscount": "Dorfbewohner: Rabatt",
   "radiantbeacons.configuration.villagerDiscount.tooltip": "Anteil des Preises, der im Bereich abgezogen wird (0,2 = 20 %)",
   "radiantbeacons.configuration.emeraldAreaBonus": "Smaragd: Stärke der Gebietseffekte",
-  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Zusätzliche Stärke der Gebietseffekte für eine reine Smaragdpyramide (1,0 = doppelt so stark)"
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Zusätzliche Stärke der Gebietseffekte für eine reine Smaragdpyramide (1,0 = doppelt so stark)",
+  "radiantbeacons.configuration.netheriteEffects": "Netherit-Effekte",
+  "radiantbeacons.configuration.netheriteEffects.tooltip": "Netherit in der Pyramide schaltet 4 weitere Primäreffekte frei: Nachtsicht, Feuerresistenz, Sanfter Fall und Sättigung",
+  "radiantbeacons.configuration.netheriteThreshold": "Netherit: nötiger Anteil",
+  "radiantbeacons.configuration.netheriteThreshold.tooltip": "Nötiger Netheritanteil, um die Netherit-Effekte freizuschalten (0,2 = 20 %)",
+  "radiantbeacons.beacon.netherite": "Netherit",
+  "radiantbeacons.beacon.netherite_locked": "Benötigt %s %% Netherit in der Pyramide"
 }

@@ -30,5 +30,11 @@
   "radiantbeacons.configuration.villagerDiscount": "Жители: скидка",
   "radiantbeacons.configuration.villagerDiscount.tooltip": "Доля цены, снимаемая в области (0,2 = 20%)",
   "radiantbeacons.configuration.emeraldAreaBonus": "Изумруд: сила эффектов области",
-  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Дополнительная сила эффектов области для пирамиды целиком из изумрудов (1,0 = вдвое сильнее)"
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Дополнительная сила эффектов области для пирамиды целиком из изумрудов (1,0 = вдвое сильнее)",
+  "radiantbeacons.configuration.netheriteEffects": "Эффекты незерита",
+  "radiantbeacons.configuration.netheriteEffects.tooltip": "Незерит в пирамиде открывает ещё 4 основных эффекта: ночное зрение, огнестойкость, плавное падение и насыщение",
+  "radiantbeacons.configuration.netheriteThreshold": "Незерит: нужная доля",
+  "radiantbeacons.configuration.netheriteThreshold.tooltip": "Доля незерита, нужная для эффектов незерита (0,2 = 20%)",
+  "radiantbeacons.beacon.netherite": "Незерит",
+  "radiantbeacons.beacon.netherite_locked": "Нужно %s%% незерита в пирамиде"
 }

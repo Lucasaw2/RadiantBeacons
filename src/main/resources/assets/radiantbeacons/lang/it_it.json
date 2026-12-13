@@ -30,5 +30,11 @@
   "radiantbeacons.configuration.villagerDiscount": "Villici: sconto",
   "radiantbeacons.configuration.villagerDiscount.tooltip": "Parte del prezzo tolta nella zona (0,2 = 20%)",
   "radiantbeacons.configuration.emeraldAreaBonus": "Smeraldo: forza degli effetti d'area",
-  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Forza extra degli effetti d'area per una piramide tutta di smeraldo (1,0 = due volte più forti)"
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Forza extra degli effetti d'area per una piramide tutta di smeraldo (1,0 = due volte più forti)",
+  "radiantbeacons.configuration.netheriteEffects": "Effetti della netherite",
+  "radiantbeacons.configuration.netheriteEffects.tooltip": "La netherite nella piramide sblocca 4 effetti principali in più: Visione notturna, Resistenza al fuoco, Caduta lenta e Saturazione",
+  "radiantbeacons.configuration.netheriteThreshold": "Netherite: parte necessaria",
+  "radiantbeacons.configuration.netheriteThreshold.tooltip": "Parte di netherite necessaria per sbloccare gli effetti della netherite (0,2 = 20%)",
+  "radiantbeacons.beacon.netherite": "Netherite",
+  "radiantbeacons.beacon.netherite_locked": "Serve il %s%% di netherite nella piramide"
 }

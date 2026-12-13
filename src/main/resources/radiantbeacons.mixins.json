@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BeaconBlockEntityMixin",
+    "BeaconMenuMixin",
     "NaturalSpawnerMixin",
     "ServerLevelMixin",
     "VillagerMixin"

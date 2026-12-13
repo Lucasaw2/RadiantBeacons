@@ -30,5 +30,11 @@
   "radiantbeacons.configuration.villagerDiscount": "Villagers: discount",
   "radiantbeacons.configuration.villagerDiscount.tooltip": "Share of the price taken off in the zone (0.2 = 20%)",
   "radiantbeacons.configuration.emeraldAreaBonus": "Emerald: area effect strength",
-  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Extra strength of the area effects for a full emerald pyramid (1.0 = twice as strong)"
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Extra strength of the area effects for a full emerald pyramid (1.0 = twice as strong)",
+  "radiantbeacons.configuration.netheriteEffects": "Netherite effects",
+  "radiantbeacons.configuration.netheriteEffects.tooltip": "Netherite in the pyramid unlocks 4 more primary effects: Night Vision, Fire Resistance, Slow Falling and Saturation",
+  "radiantbeacons.configuration.netheriteThreshold": "Netherite: share needed",
+  "radiantbeacons.configuration.netheriteThreshold.tooltip": "Share of netherite needed to unlock the netherite effects (0.2 = 20%)",
+  "radiantbeacons.beacon.netherite": "Netherite",
+  "radiantbeacons.beacon.netherite_locked": "Needs %s%% netherite in the pyramid"
 }

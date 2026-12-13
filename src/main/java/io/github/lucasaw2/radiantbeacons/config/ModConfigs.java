@@ -24,6 +24,7 @@ public final class ModConfigs {
     // Features (gameplay)
     public static final ModConfigSpec.BooleanValue MINERAL_BONUSES;
     public static final ModConfigSpec.BooleanValue FIFTH_LAYER;
+    public static final ModConfigSpec.BooleanValue NETHERITE_EFFECTS;
     public static final ModConfigSpec.BooleanValue NO_MONSTER_SPAWNS;
     public static final ModConfigSpec.BooleanValue FASTER_CROPS;
     public static final ModConfigSpec.BooleanValue VILLAGER_DISCOUNTS;
@@ -34,6 +35,7 @@ public final class ModConfigs {
     public static final ModConfigSpec.DoubleValue DIAMOND_THRESHOLD;
     public static final ModConfigSpec.IntValue DIAMOND_EXTRA_LEVELS;
     public static final ModConfigSpec.DoubleValue EMERALD_AREA_BONUS;
+    public static final ModConfigSpec.DoubleValue NETHERITE_THRESHOLD;
 
     // Area effects (numbers)
     public static final ModConfigSpec.DoubleValue CROP_GROWTH_BONUS;
@@ -56,6 +58,10 @@ public final class ModConfigs {
         FIFTH_LAYER = common
                 .comment("A 5th pyramid layer (11x11) can be added under the beacon. It unlocks the area effects")
                 .define("fifthLayer", true);
+        NETHERITE_EFFECTS = common
+                .comment("Netherite in the pyramid unlocks 4 more primary effects in the beacon menu:",
+                        "Night Vision, Fire Resistance, Slow Falling and Saturation (needs mineralBonuses)")
+                .define("netheriteEffects", true);
         common.comment("Area effects, unlocked by a 5-layer pyramid").push("areaEffects");
         NO_MONSTER_SPAWNS = common
                 .comment("Hostile monsters do not spawn in the beacon's range")
@@ -93,6 +99,9 @@ public final class ModConfigs {
                 .comment("Emerald: extra strength of the area effects for a full emerald pyramid",
                         "(1.0 = twice as strong: crops 3 times as fast instead of 2, 40% discount instead of 20%)")
                 .defineInRange("emeraldAreaBonus", 1.0, 0.0, 5.0);
+        NETHERITE_THRESHOLD = common
+                .comment("Netherite: share of the pyramid needed to unlock the netherite effects (0.2 = 20%)")
+                .defineInRange("netheriteThreshold", 0.2, 0.0, 1.0);
         common.pop();
         COMMON_SPEC = common.build();
     }
@@ -146,5 +155,13 @@ public final class ModConfigs {
 
     public static double emeraldAreaBonus() {
         return EMERALD_AREA_BONUS.getAsDouble();
+    }
+
+    public static boolean netheriteEffects() {
+        return NETHERITE_EFFECTS.getAsBoolean();
+    }
+
+    public static double netheriteThreshold() {
+        return NETHERITE_THRESHOLD.getAsDouble();
     }
 }

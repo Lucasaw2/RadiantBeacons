@@ -30,5 +30,11 @@
   "radiantbeacons.configuration.villagerDiscount": "村民：折扣",
   "radiantbeacons.configuration.villagerDiscount.tooltip": "区域内价格减免的比例（0.2 = 20%）",
   "radiantbeacons.configuration.emeraldAreaBonus": "绿宝石：区域效果强度",
-  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "全绿宝石金字塔时区域效果的额外强度（1.0 = 两倍强度）"
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "全绿宝石金字塔时区域效果的额外强度（1.0 = 两倍强度）",
+  "radiantbeacons.configuration.netheriteEffects": "下界合金效果",
+  "radiantbeacons.configuration.netheriteEffects.tooltip": "金字塔中的下界合金可解锁另外 4 种主效果：夜视、抗火、缓降和饱和",
+  "radiantbeacons.configuration.netheriteThreshold": "下界合金：所需比例",
+  "radiantbeacons.configuration.netheriteThreshold.tooltip": "解锁下界合金效果所需的下界合金比例（0.2 = 20%）",
+  "radiantbeacons.beacon.netherite": "下界合金",
+  "radiantbeacons.beacon.netherite_locked": "金字塔中需要 %s%% 的下界合金"
 }

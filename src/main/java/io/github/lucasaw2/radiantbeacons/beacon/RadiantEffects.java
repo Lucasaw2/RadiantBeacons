@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -17,6 +18,9 @@ import java.util.Objects;
  * Called instead of the vanilla method by mixin/BeaconBlockEntityMixin.
  */
 public final class RadiantEffects {
+    /** Night Vision blinks in its last 10 seconds: with 15 s and a refresh every 4 s, it never blinks. */
+    static final int NIGHT_VISION_MIN_TICKS = 15 * 20;
+
     private RadiantEffects() {
     }
 
@@ -43,6 +47,9 @@ public final class RadiantEffects {
         List<Player> players = level.getEntitiesOfClass(Player.class, area(level, beacon, range(levels, bonuses)));
 
         int duration = (9 + levels * 2) * 20 + bonuses.extraDurationTicks();
+        if (primary.equals(MobEffects.NIGHT_VISION)) {
+            duration = Math.max(duration, NIGHT_VISION_MIN_TICKS);
+        }
         boolean doubled = levels >= 4 && Objects.equals(primary, secondary);
         int amplifier = (doubled ? 1 : 0) + bonuses.extraAmplifier();
         for (Player player : players) {

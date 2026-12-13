@@ -30,5 +30,11 @@
   "radiantbeacons.configuration.villagerDiscount": "Селяни: знижка",
   "radiantbeacons.configuration.villagerDiscount.tooltip": "Частка ціни, що знімається в області (0,2 = 20%)",
   "radiantbeacons.configuration.emeraldAreaBonus": "Смарагд: сила ефектів області",
-  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Додаткова сила ефектів області для піраміди повністю зі смарагдів (1,0 = вдвічі сильніші)"
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Додаткова сила ефектів області для піраміди повністю зі смарагдів (1,0 = вдвічі сильніші)",
+  "radiantbeacons.configuration.netheriteEffects": "Ефекти незериту",
+  "radiantbeacons.configuration.netheriteEffects.tooltip": "Незерит у піраміді відкриває ще 4 основні ефекти: нічний зір, вогнестійкість, повільне падіння та насичення",
+  "radiantbeacons.configuration.netheriteThreshold": "Незерит: потрібна частка",
+  "radiantbeacons.configuration.netheriteThreshold.tooltip": "Частка незериту, потрібна для ефектів незериту (0,2 = 20%)",
+  "radiantbeacons.beacon.netherite": "Незерит",
+  "radiantbeacons.beacon.netherite_locked": "Потрібно %s%% незериту в піраміді"
 }

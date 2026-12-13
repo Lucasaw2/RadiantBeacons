@@ -30,5 +30,11 @@
   "radiantbeacons.configuration.villagerDiscount": "Aldeanos: descuento",
   "radiantbeacons.configuration.villagerDiscount.tooltip": "Parte del precio que se descuenta en la zona (0,2 = 20 %)",
   "radiantbeacons.configuration.emeraldAreaBonus": "Esmeralda: fuerza de los efectos de zona",
-  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Fuerza extra de los efectos de zona para una pirámide toda de esmeralda (1,0 = el doble de fuertes)"
+  "radiantbeacons.configuration.emeraldAreaBonus.tooltip": "Fuerza extra de los efectos de zona para una pirámide toda de esmeralda (1,0 = el doble de fuertes)",
+  "radiantbeacons.configuration.netheriteEffects": "Efectos de netherita",
+  "radiantbeacons.configuration.netheriteEffects.tooltip": "La netherita en la pirámide desbloquea 4 efectos principales más: Visión nocturna, Resistencia al fuego, Caída lenta y Saturación",
+  "radiantbeacons.configuration.netheriteThreshold": "Netherita: parte necesaria",
+  "radiantbeacons.configuration.netheriteThreshold.tooltip": "Parte de netherita necesaria para desbloquear los efectos de netherita (0,2 = 20 %)",
+  "radiantbeacons.beacon.netherite": "Netherita",
+  "radiantbeacons.beacon.netherite_locked": "Necesita un %s %% de netherita en la pirámide"
 }
