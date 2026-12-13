@@ -1,0 +1,23 @@
+# Radiant Beacons
+
+A **vanilla+** NeoForge mod for Minecraft **26.4** that reworks the vanilla beacon. No new block, no fuel:
+
+- **Mineral bonuses** – every mineral of the pyramid (iron, gold, emerald, diamond, netherite) gives its own bonus,
+  in proportion to its share of the pyramid. Metals from other mods work through block tags.
+- **5th pyramid layer** – an 11x11 layer under a full pyramid unlocks the **area effects**:
+  no monster spawns, faster crops and villager discounts in the beacon's range.
+- **Range preview** – see how far your beacon reaches.
+
+Every feature can be turned off in the config. Work in progress: see [CHANGELOG.md](CHANGELOG.md).
+
+## Building
+
+```
+./gradlew build              # jar in build/libs (take the one without -sources)
+./gradlew runGameTestServer  # automated in-game tests
+./gradlew runClient          # dev client
+```
+
+## License
+
+[MIT](LICENSE)

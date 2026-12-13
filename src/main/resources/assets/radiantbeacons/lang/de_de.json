@@ -1,0 +1,18 @@
+{
+  "radiantbeacons.configuration.title": "Radiant Beacons – Konfiguration",
+  "radiantbeacons.configuration.features": "Funktionen",
+  "radiantbeacons.configuration.mineralBonuses": "Mineralboni",
+  "radiantbeacons.configuration.mineralBonuses.tooltip": "Jedes Mineral der Pyramide gibt einen eigenen Bonus, je nach seinem Anteil an der Pyramide",
+  "radiantbeacons.configuration.fifthLayer": "5. Pyramidenstufe",
+  "radiantbeacons.configuration.fifthLayer.tooltip": "Unter eine 4-stufige Pyramide kann eine 11×11-Schicht gelegt werden. Sie schaltet die Gebietseffekte frei",
+  "radiantbeacons.configuration.areaEffects": "Gebietseffekte",
+  "radiantbeacons.configuration.areaEffects.tooltip": "Effekte im gesamten Bereich eines 5-stufigen Leuchtfeuers",
+  "radiantbeacons.configuration.noMonsterSpawns": "Keine Monster-Spawns",
+  "radiantbeacons.configuration.noMonsterSpawns.tooltip": "Feindliche Monster spawnen nicht im Bereich des Leuchtfeuers",
+  "radiantbeacons.configuration.fasterCrops": "Schnellere Pflanzen",
+  "radiantbeacons.configuration.fasterCrops.tooltip": "Feldfrüchte, Setzlinge und andere Pflanzen wachsen im Bereich des Leuchtfeuers schneller",
+  "radiantbeacons.configuration.villagerDiscounts": "Dorfbewohner-Rabatte",
+  "radiantbeacons.configuration.villagerDiscounts.tooltip": "Dorfbewohner im Bereich des Leuchtfeuers verkaufen günstiger",
+  "radiantbeacons.configuration.rangePreview": "Reichweitenvorschau",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Zeigt die Reichweite des Leuchtfeuers, wenn du es ansiehst"
+}

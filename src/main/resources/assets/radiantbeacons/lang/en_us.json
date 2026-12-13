@@ -1,0 +1,18 @@
+{
+  "radiantbeacons.configuration.title": "Radiant Beacons Configuration",
+  "radiantbeacons.configuration.features": "Features",
+  "radiantbeacons.configuration.mineralBonuses": "Mineral bonuses",
+  "radiantbeacons.configuration.mineralBonuses.tooltip": "Each mineral of the pyramid gives its own bonus, in proportion to its share of the pyramid",
+  "radiantbeacons.configuration.fifthLayer": "5th pyramid layer",
+  "radiantbeacons.configuration.fifthLayer.tooltip": "An 11x11 layer can be added under a 4-layer pyramid. It unlocks the area effects",
+  "radiantbeacons.configuration.areaEffects": "Area effects",
+  "radiantbeacons.configuration.areaEffects.tooltip": "Effects on the whole range of a 5-layer beacon",
+  "radiantbeacons.configuration.noMonsterSpawns": "No monster spawns",
+  "radiantbeacons.configuration.noMonsterSpawns.tooltip": "Hostile monsters do not spawn in the beacon's range",
+  "radiantbeacons.configuration.fasterCrops": "Faster crops",
+  "radiantbeacons.configuration.fasterCrops.tooltip": "Crops, saplings and other plants grow faster in the beacon's range",
+  "radiantbeacons.configuration.villagerDiscounts": "Villager discounts",
+  "radiantbeacons.configuration.villagerDiscounts.tooltip": "Villagers in the beacon's range sell for less",
+  "radiantbeacons.configuration.rangePreview": "Range preview",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Show the beacon's range when you look at it"
+}

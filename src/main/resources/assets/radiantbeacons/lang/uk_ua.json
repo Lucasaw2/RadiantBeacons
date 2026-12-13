@@ -1,0 +1,18 @@
+{
+  "radiantbeacons.configuration.title": "Налаштування Radiant Beacons",
+  "radiantbeacons.configuration.features": "Функції",
+  "radiantbeacons.configuration.mineralBonuses": "Бонуси мінералів",
+  "radiantbeacons.configuration.mineralBonuses.tooltip": "Кожен мінерал піраміди дає власний бонус залежно від його частки в піраміді",
+  "radiantbeacons.configuration.fifthLayer": "5-й рівень піраміди",
+  "radiantbeacons.configuration.fifthLayer.tooltip": "Під піраміду з 4 рівнів можна додати шар 11×11. Він відкриває ефекти області",
+  "radiantbeacons.configuration.areaEffects": "Ефекти області",
+  "radiantbeacons.configuration.areaEffects.tooltip": "Ефекти в усьому радіусі маяка з 5 рівнями",
+  "radiantbeacons.configuration.noMonsterSpawns": "Без появи монстрів",
+  "radiantbeacons.configuration.noMonsterSpawns.tooltip": "Ворожі монстри не з'являються в радіусі маяка",
+  "radiantbeacons.configuration.fasterCrops": "Швидший ріст рослин",
+  "radiantbeacons.configuration.fasterCrops.tooltip": "Культури, саджанці та інші рослини ростуть швидше в радіусі маяка",
+  "radiantbeacons.configuration.villagerDiscounts": "Знижки в селян",
+  "radiantbeacons.configuration.villagerDiscounts.tooltip": "Селяни в радіусі маяка продають дешевше",
+  "radiantbeacons.configuration.rangePreview": "Попередній перегляд радіуса",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Показує радіус маяка, коли ви на нього дивитеся"
+}

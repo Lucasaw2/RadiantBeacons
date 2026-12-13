@@ -1,0 +1,18 @@
+{
+  "radiantbeacons.configuration.title": "Configuración de Radiant Beacons",
+  "radiantbeacons.configuration.features": "Funciones",
+  "radiantbeacons.configuration.mineralBonuses": "Bonificaciones de minerales",
+  "radiantbeacons.configuration.mineralBonuses.tooltip": "Cada mineral de la pirámide da su propia bonificación, según su parte en la pirámide",
+  "radiantbeacons.configuration.fifthLayer": "5.º nivel de pirámide",
+  "radiantbeacons.configuration.fifthLayer.tooltip": "Se puede añadir una capa de 11×11 bajo una pirámide de 4 niveles. Desbloquea los efectos de zona",
+  "radiantbeacons.configuration.areaEffects": "Efectos de zona",
+  "radiantbeacons.configuration.areaEffects.tooltip": "Efectos en todo el alcance de un faro de 5 niveles",
+  "radiantbeacons.configuration.noMonsterSpawns": "Sin aparición de monstruos",
+  "radiantbeacons.configuration.noMonsterSpawns.tooltip": "Los monstruos hostiles no aparecen en el alcance del faro",
+  "radiantbeacons.configuration.fasterCrops": "Cultivos más rápidos",
+  "radiantbeacons.configuration.fasterCrops.tooltip": "Los cultivos, brotes y otras plantas crecen más rápido en el alcance del faro",
+  "radiantbeacons.configuration.villagerDiscounts": "Descuentos de aldeanos",
+  "radiantbeacons.configuration.villagerDiscounts.tooltip": "Los aldeanos en el alcance del faro venden más barato",
+  "radiantbeacons.configuration.rangePreview": "Vista previa del alcance",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Muestra el alcance del faro cuando lo miras"
+}

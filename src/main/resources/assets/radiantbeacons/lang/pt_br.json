@@ -1,0 +1,18 @@
+{
+  "radiantbeacons.configuration.title": "Configuração do Radiant Beacons",
+  "radiantbeacons.configuration.features": "Recursos",
+  "radiantbeacons.configuration.mineralBonuses": "Bônus de minérios",
+  "radiantbeacons.configuration.mineralBonuses.tooltip": "Cada minério da pirâmide dá seu próprio bônus, conforme sua parte na pirâmide",
+  "radiantbeacons.configuration.fifthLayer": "5º nível da pirâmide",
+  "radiantbeacons.configuration.fifthLayer.tooltip": "Uma camada 11×11 pode ser adicionada sob uma pirâmide de 4 níveis. Ela desbloqueia os efeitos de área",
+  "radiantbeacons.configuration.areaEffects": "Efeitos de área",
+  "radiantbeacons.configuration.areaEffects.tooltip": "Efeitos em todo o alcance de um sinalizador de 5 níveis",
+  "radiantbeacons.configuration.noMonsterSpawns": "Sem surgimento de monstros",
+  "radiantbeacons.configuration.noMonsterSpawns.tooltip": "Monstros hostis não surgem no alcance do sinalizador",
+  "radiantbeacons.configuration.fasterCrops": "Plantações mais rápidas",
+  "radiantbeacons.configuration.fasterCrops.tooltip": "Plantações, mudas e outras plantas crescem mais rápido no alcance do sinalizador",
+  "radiantbeacons.configuration.villagerDiscounts": "Descontos de aldeões",
+  "radiantbeacons.configuration.villagerDiscounts.tooltip": "Aldeões no alcance do sinalizador vendem mais barato",
+  "radiantbeacons.configuration.rangePreview": "Prévia do alcance",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra o alcance do sinalizador quando você olha para ele"
+}

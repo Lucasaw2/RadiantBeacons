@@ -1,0 +1,18 @@
+{
+  "radiantbeacons.configuration.title": "Radiant Beacons 配置",
+  "radiantbeacons.configuration.features": "功能",
+  "radiantbeacons.configuration.mineralBonuses": "矿物加成",
+  "radiantbeacons.configuration.mineralBonuses.tooltip": "金字塔中的每种矿物按其所占比例提供各自的加成",
+  "radiantbeacons.configuration.fifthLayer": "第 5 层金字塔",
+  "radiantbeacons.configuration.fifthLayer.tooltip": "可在 4 层金字塔下方再加一层 11×11。它会解锁区域效果",
+  "radiantbeacons.configuration.areaEffects": "区域效果",
+  "radiantbeacons.configuration.areaEffects.tooltip": "作用于 5 层信标整个范围内的效果",
+  "radiantbeacons.configuration.noMonsterSpawns": "禁止怪物生成",
+  "radiantbeacons.configuration.noMonsterSpawns.tooltip": "敌对怪物不会在信标范围内生成",
+  "radiantbeacons.configuration.fasterCrops": "作物加速生长",
+  "radiantbeacons.configuration.fasterCrops.tooltip": "信标范围内的作物、树苗和其他植物生长更快",
+  "radiantbeacons.configuration.villagerDiscounts": "村民折扣",
+  "radiantbeacons.configuration.villagerDiscounts.tooltip": "信标范围内的村民出售价格更低",
+  "radiantbeacons.configuration.rangePreview": "范围预览",
+  "radiantbeacons.configuration.rangePreview.tooltip": "注视信标时显示其范围"
+}

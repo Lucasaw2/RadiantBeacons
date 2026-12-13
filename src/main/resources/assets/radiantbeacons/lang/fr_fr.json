@@ -1,0 +1,18 @@
+{
+  "radiantbeacons.configuration.title": "Configuration de Radiant Beacons",
+  "radiantbeacons.configuration.features": "Fonctionnalités",
+  "radiantbeacons.configuration.mineralBonuses": "Bonus des minerais",
+  "radiantbeacons.configuration.mineralBonuses.tooltip": "Chaque minerai de la pyramide donne son propre bonus, selon sa part dans la pyramide",
+  "radiantbeacons.configuration.fifthLayer": "5e niveau de pyramide",
+  "radiantbeacons.configuration.fifthLayer.tooltip": "Une couche de 11×11 peut être ajoutée sous une pyramide de 4 niveaux. Elle débloque les effets de zone",
+  "radiantbeacons.configuration.areaEffects": "Effets de zone",
+  "radiantbeacons.configuration.areaEffects.tooltip": "Effets sur toute la portée d'une balise à 5 niveaux",
+  "radiantbeacons.configuration.noMonsterSpawns": "Pas d'apparition de monstres",
+  "radiantbeacons.configuration.noMonsterSpawns.tooltip": "Les monstres hostiles n'apparaissent pas dans la portée de la balise",
+  "radiantbeacons.configuration.fasterCrops": "Cultures plus rapides",
+  "radiantbeacons.configuration.fasterCrops.tooltip": "Les cultures, pousses d'arbres et autres plantes poussent plus vite dans la portée de la balise",
+  "radiantbeacons.configuration.villagerDiscounts": "Réductions chez les villageois",
+  "radiantbeacons.configuration.villagerDiscounts.tooltip": "Les villageois dans la portée de la balise vendent moins cher",
+  "radiantbeacons.configuration.rangePreview": "Aperçu de la portée",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Affiche la portée de la balise quand vous la regardez"
+}

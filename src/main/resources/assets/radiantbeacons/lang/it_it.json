@@ -1,0 +1,18 @@
+{
+  "radiantbeacons.configuration.title": "Configurazione di Radiant Beacons",
+  "radiantbeacons.configuration.features": "Funzionalità",
+  "radiantbeacons.configuration.mineralBonuses": "Bonus dei minerali",
+  "radiantbeacons.configuration.mineralBonuses.tooltip": "Ogni minerale della piramide dà il proprio bonus, in base alla sua parte nella piramide",
+  "radiantbeacons.configuration.fifthLayer": "5º livello della piramide",
+  "radiantbeacons.configuration.fifthLayer.tooltip": "Sotto una piramide di 4 livelli si può aggiungere uno strato 11×11. Sblocca gli effetti d'area",
+  "radiantbeacons.configuration.areaEffects": "Effetti d'area",
+  "radiantbeacons.configuration.areaEffects.tooltip": "Effetti su tutto il raggio di un faro a 5 livelli",
+  "radiantbeacons.configuration.noMonsterSpawns": "Niente comparsa di mostri",
+  "radiantbeacons.configuration.noMonsterSpawns.tooltip": "I mostri ostili non compaiono nel raggio del faro",
+  "radiantbeacons.configuration.fasterCrops": "Colture più rapide",
+  "radiantbeacons.configuration.fasterCrops.tooltip": "Colture, arboscelli e altre piante crescono più in fretta nel raggio del faro",
+  "radiantbeacons.configuration.villagerDiscounts": "Sconti dei villici",
+  "radiantbeacons.configuration.villagerDiscounts.tooltip": "I villici nel raggio del faro vendono a meno",
+  "radiantbeacons.configuration.rangePreview": "Anteprima del raggio",
+  "radiantbeacons.configuration.rangePreview.tooltip": "Mostra il raggio del faro quando lo guardi"
+}
