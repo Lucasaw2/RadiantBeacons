@@ -126,3 +126,32 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// Every build puts the jar in jars/<Minecraft version>/ (one jar per loader), and moves the jar of the previous
+// mod version to jars/<Minecraft version>/anciennes versions/. The folder is not in git, so it stays when you
+// switch branches.
+def collectedJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
+def jarsDir = layout.projectDirectory.dir("jars/${minecraft_version}")
+def loaderPrefix = base.archivesName.get() + '-'
+def collectJar = tasks.register('collectJar') {
+    group = 'build'
+    description = 'Copies the mod jar to jars/<Minecraft version>/ and keeps the older ones in "anciennes versions"'
+    dependsOn tasks.named('jar')
+    inputs.file(collectedJar)
+    outputs.upToDateWhen { false }
+    doLast {
+        def jar = collectedJar.get().asFile.toPath()
+        def dir = jarsDir.asFile.toPath()
+        def old = dir.resolve('anciennes versions')
+        java.nio.file.Files.createDirectories(old)
+        dir.toFile().listFiles().findAll {
+            it.isFile() && it.name.endsWith('.jar') && it.name.startsWith(loaderPrefix) && it.name != jar.fileName.toString()
+        }.each {
+            java.nio.file.Files.move(it.toPath(), old.resolve(it.name), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            println "Moved ${it.name} to jars/${dir.fileName}/anciennes versions"
+        }
+        java.nio.file.Files.copy(jar, dir.resolve(jar.fileName), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        println "Jar copied to jars/${dir.fileName}/${jar.fileName}"
+    }
+}
+tasks.named('build') { finalizedBy collectJar }

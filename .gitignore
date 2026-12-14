@@ -26,3 +26,6 @@ classes/
 runs/
 run/
 repo/
+
+# Built jars, sorted by Minecraft version
+jars/
