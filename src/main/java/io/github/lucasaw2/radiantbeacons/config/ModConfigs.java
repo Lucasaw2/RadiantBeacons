@@ -6,8 +6,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Config files:
  * <ul>
  *     <li>client: config/radiantbeacons-client.toml</li>
- *     <li>gameplay (decided by the server, sent to players): config/radiantbeacons-synced.toml
- *     (a world can override it with &lt;world&gt;/serverconfig/radiantbeacons-synced.toml)</li>
+ *     <li>gameplay (decided by the server, sent to players): &lt;world&gt;/serverconfig/radiantbeacons-server.toml
+ *     (new worlds copy defaultconfigs/radiantbeacons-server.toml if it exists)</li>
  * </ul>
  * Every feature of the mod has an on/off switch here, so modpacks can keep only what they want.
  * <p>
