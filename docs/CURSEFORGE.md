@@ -12,7 +12,7 @@ Vanilla+ beacon rework: mixed pyramids where every mineral gives its own bonus, 
 Main: **Utility & QoL** — also: **Miscellaneous**, **Farming**
 
 ## Logo
-`src/main/resources/logo.png` (512x512)
+`src/main/resources/logo.png` (512x512 PNG, square, not WebP: CurseForge shows avatars at 400x400 and scales it down)
 
 ## Images (Images tab, each under 2 MB)
 - `docs/banner.png` – banner (also at the top of the description)
@@ -36,6 +36,12 @@ MIT
 - Required: none (NeoForge only)
 - Optional: none
 
+## Rules checked (2026-12-14, CurseForge Moderation Policies of 2026-10-22)
+- Name, summary and description in English, different from each other, no game name or version number in the name.
+- The description says what the mod changes; links to other sites (GitHub) only at the bottom; no download links elsewhere.
+- Every file needs a changelog; tag every game version and the NeoForge loader.
+- Images and art are our own (drawn by `tools/DrawArt.java`, screenshots from the game).
+
 ## Description
 Paste `docs/curseforge-description.md` in the description editor (Markdown mode). Its images come from the GitHub
 repository, so the repository must be public and pushed first.
@@ -43,9 +49,9 @@ repository, so the repository must be public and pushed first.
 ## File upload
 - File: `jars/<Minecraft version>/radiant-beacons-neoforge-<version>+mc<Minecraft version>.jar` (built on the branch of that version: `main` = 26.4, `mc/26.3`, `mc/26.2`, `mc/26.1`)
 - Display name: `Radiant Beacons <version> (<Minecraft version>)`
-- Release type: Beta for 26.4 (its NeoForge is still in beta), Release for the others
+- Release type: Beta for 26.4 (its NeoForge is still in beta), Release for the others (a project needs at least one Release file to show in the CurseForge App)
 - Game versions: the branch's version (`mc/26.1`: tick 26.1, 26.1.1 and 26.1.2) — Mod loader: NeoForge — Java 25 — Environment: Client & Server
-- Changelog: copy the section of that version in `CHANGELOG.md`
+- Changelog (required by CurseForge): copy the section of that version in `CHANGELOG.md`
 
 ---
 
@@ -60,4 +66,4 @@ villageois. Un **aperçu de la portée** montre la zone dans le monde, et un **�
 toutes ses stats. Tout se désactive dans la config. Traduit en 9 langues.
 
 ## Future versions (ideas)
-- Fabric version, and ports to Minecraft 26.3, 26.2, 26.1.2 and 1.21.1 (NeoForge and Fabric).
+- Fabric versions, and a 1.21.1 port (NeoForge and Fabric).

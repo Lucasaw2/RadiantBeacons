@@ -64,3 +64,6 @@ English, Français, Deutsch, Español, Italiano, Português (Brasil), Русск
 
 ### Licence
 **MIT** — source code on [GitHub](https://github.com/Lucasaw2/RadiantBeacons).
+
+### 🐞 Bugs & ideas
+Found a bug or have an idea? Open an issue on [GitHub](https://github.com/Lucasaw2/RadiantBeacons/issues).
