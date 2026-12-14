@@ -7,6 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -68,7 +69,7 @@ public final class RangePreview {
         ticksLeft = SHOW_TICKS;
         if (changed || messageCooldown == 0) {
             messageCooldown = 40;
-            mc.gui.hud.setOverlayMessage(message(info), false);
+            mc.gui.setOverlayMessage(message(info), false);
         }
     }
 
@@ -97,8 +98,17 @@ public final class RangePreview {
 
         poseStack.pushPose();
         poseStack.translate(-camera.position().x(), -camera.position().y(), -camera.position().z());
-        collector.submitShapeOutline(poseStack, Shapes.create(frame), RenderTypes.lines(), color, 3f, true);
-        collector.submitShapeOutline(poseStack, Shapes.create(ring), RenderTypes.lines(), color, 3f, true);
+        lines(collector, poseStack, frame, color);
+        lines(collector, poseStack, ring, color);
         poseStack.popPose();
+    }
+
+    /** The edges of a box, as 3-pixel lines. */
+    private static void lines(SubmitNodeCollector collector, PoseStack poseStack, AABB box, int color) {
+        collector.submitCustomGeometry(poseStack, RenderTypes.lines(), (pose, consumer) -> {
+            PoseStack stack = new PoseStack();
+            stack.last().set(pose);
+            ShapeRenderer.renderShape(stack, consumer, Shapes.create(box), 0, 0, 0, color, 3f);
+        });
     }
 }

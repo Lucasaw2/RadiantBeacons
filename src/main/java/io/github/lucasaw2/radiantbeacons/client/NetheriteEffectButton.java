@@ -3,7 +3,7 @@ package io.github.lucasaw2.radiantbeacons.client;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.gui.Hud;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -31,7 +31,7 @@ public class NetheriteEffectButton extends AbstractButton {
         super(x, y, 22, 22, Component.translatable(effect.value().getDescriptionId()));
         this.screen = screen;
         this.effect = effect;
-        this.icon = Hud.getMobEffectSprite(effect);
+        this.icon = Gui.getMobEffectSprite(effect);
         this.lockedMessage = Component.translatable("radiantbeacons.beacon.netherite_locked", thresholdPercent).withStyle(ChatFormatting.RED);
         this.active = false;
         this.setTabOrderGroup(3);

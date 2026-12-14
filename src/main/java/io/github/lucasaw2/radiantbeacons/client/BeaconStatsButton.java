@@ -50,8 +50,7 @@ public class BeaconStatsButton extends AbstractButton {
      * Drawn next to the mouse and kept inside the screen. (A vanilla widget tooltip goes above or below the widget,
      * and this one is too tall for that on small screens.)
      */
-    @Override
-    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void extractStatsTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (isHovered() && !lines.isEmpty()) {
             graphics.setComponentTooltipForNextFrame(Minecraft.getInstance().font, lines, mouseX, mouseY);
         }
@@ -160,6 +159,7 @@ public class BeaconStatsButton extends AbstractButton {
 
     @Override
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        extractStatsTooltip(graphics, mouseX, mouseY);
         int x0 = getX(), y0 = getY(), x1 = x0 + width, y1 = y0 + height;
         // A small vanilla-like button: black outline, light top-left edge, dark bottom-right edge
         graphics.fill(x0, y0, x1, y1, 0xFF000000);

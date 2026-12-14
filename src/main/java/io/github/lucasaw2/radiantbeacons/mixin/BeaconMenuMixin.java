@@ -1,33 +1,48 @@
 package io.github.lucasaw2.radiantbeacons.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.github.lucasaw2.radiantbeacons.beacon.NetheriteEffects;
 import io.github.lucasaw2.radiantbeacons.beacon.PyramidScan;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.inventory.BeaconMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** When a player confirms a netherite effect in the beacon menu, the server checks the pyramid's netherite. */
+import java.util.Optional;
+
+/**
+ * When a player confirms a netherite effect in the beacon menu, the server checks the pyramid's netherite.
+ * (Minecraft 26.1 does not check the chosen effects itself: the choice is simply refused, and the payment kept.)
+ */
 @Mixin(BeaconMenu.class)
 public abstract class BeaconMenuMixin {
     @Shadow
     @Final
     private ContainerLevelAccess access;
 
-    @WrapOperation(method = "updateEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/BeaconBlockEntity;validateEffects(Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;I)Z"))
-    private boolean radiantbeacons$validateNetherite(@Nullable Holder<MobEffect> primary, @Nullable Holder<MobEffect> secondary,
-                                                     int levels, Operation<Boolean> original) {
-        if (!NetheriteEffects.isNetheriteEffect(primary) && !NetheriteEffects.isNetheriteEffect(secondary)) {
-            return original.call(primary, secondary, levels);
+    @Shadow
+    @Final
+    private ContainerData beaconData;
+
+    @Inject(method = "updateEffects", at = @At("HEAD"), cancellable = true)
+    private void radiantbeacons$checkNetherite(Optional<Holder<MobEffect>> primary, Optional<Holder<MobEffect>> secondary,
+                                               CallbackInfo ci) {
+        Holder<MobEffect> first = primary.orElse(null);
+        Holder<MobEffect> second = secondary.orElse(null);
+        if (!NetheriteEffects.isNetheriteEffect(first) && !NetheriteEffects.isNetheriteEffect(second)) {
+            return;
         }
-        return this.access.evaluate((level, pos) ->
-                NetheriteEffects.validate(primary, secondary, levels, PyramidScan.scan(level, pos, levels)), false);
+        int levels = beaconData.get(0);
+        boolean allowed = access.evaluate((level, pos) ->
+                NetheriteEffects.validate(first, second, levels, PyramidScan.scan(level, pos, levels)), false);
+        if (!allowed) {
+            ci.cancel();
+        }
     }
 }

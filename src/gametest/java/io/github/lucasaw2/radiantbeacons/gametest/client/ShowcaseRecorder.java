@@ -96,14 +96,14 @@ public final class ShowcaseRecorder {
             mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
             mc.options.save();
         }
-        if (!worldRequested && mc.gui.screen() instanceof TitleScreen) {
+        if (!worldRequested && mc.screen instanceof TitleScreen) {
             worldRequested = true;
             String id = "showcase_" + System.currentTimeMillis();
             LevelSettings settings = new LevelSettings(id, GameType.CREATIVE,
                     new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(Long.getLong("radiantbeacons.seed", 4242L), true, false),
                     registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL).value().createWorldDimensions(),
-                    mc.gui.screen());
+                    mc.screen);
             return;
         }
         if (mc.player == null || mc.level == null) {
@@ -115,8 +115,8 @@ public final class ShowcaseRecorder {
             mc.options.fov().set(75);
             plan();
         }
-        if (mc.gui.screen() instanceof PauseScreen) {
-            mc.gui.setScreen(null);
+        if (mc.screen instanceof PauseScreen) {
+            mc.setScreen(null);
         }
         if (clip != null) {
             recordFrame(mc);
@@ -197,12 +197,12 @@ public final class ShowcaseRecorder {
             }
         });
         step("pick Night Vision", 10, () -> {
-            Minecraft.getInstance().gui.hud.setOverlayMessage(Component.empty(), false);
-            if (Minecraft.getInstance().gui.screen() instanceof BeaconScreenAccess access) {
+            Minecraft.getInstance().gui.setOverlayMessage(Component.empty(), false);
+            if (Minecraft.getInstance().screen instanceof BeaconScreenAccess access) {
                 access.radiantbeacons$selectPrimary(MobEffects.NIGHT_VISION);
             }
         });
-        step("hide the range text", 1, () -> Minecraft.getInstance().gui.hud.setOverlayMessage(Component.empty(), false));
+        step("hide the range text", 1, () -> Minecraft.getInstance().gui.setOverlayMessage(Component.empty(), false));
         shot("beacon_screen");
         step("hover the stats", 10, MouseMover::moveToBeaconStats);
         shot("beacon_stats");
@@ -215,7 +215,7 @@ public final class ShowcaseRecorder {
         step("show the range text", 2, () -> {
             BeaconInfo info = RangePreview.shown();
             if (info != null) {
-                Minecraft.getInstance().gui.hud.setOverlayMessage(RangePreview.message(info), false);
+                Minecraft.getInstance().gui.setOverlayMessage(RangePreview.message(info), false);
             }
         });
         shot("range_preview");
@@ -341,20 +341,17 @@ public final class ShowcaseRecorder {
     }
 
     private static void hideGui(boolean hide) {
-        var hud = Minecraft.getInstance().gui.hud;
-        if (hud.isHidden() != hide) {
-            hud.toggle();
-        }
+        Minecraft.getInstance().options.hideGui = hide;
     }
 
     private static void shot(String name) {
         step("clean before " + name, 4, () -> {
-            Minecraft.getInstance().gui.hud.getChat().clearMessages(false);
-            Minecraft.getInstance().gui.toastManager().clear();
+            Minecraft.getInstance().gui.getChat().clearMessages(false);
+            Minecraft.getInstance().getToastManager().clear();
         });
         step("screenshot " + name, 5, () -> {
             Minecraft mc = Minecraft.getInstance();
-            Screenshot.grab(mc.gameDirectory, name + ".png", mc.gameRenderer.mainRenderTarget(), 1, message -> { });
+            Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), 1, message -> { });
         });
     }
 
@@ -368,7 +365,7 @@ public final class ShowcaseRecorder {
     private static void recordFrame(Minecraft mc) {
         if (clipTicksLeft-- % clipEvery == 0) {
             Path file = mc.gameDirectory.toPath().resolve("frames").resolve(clip).resolve(String.format("f%04d.png", frame++));
-            Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), image -> WRITER.execute(() -> {
+            Screenshot.takeScreenshot(mc.getMainRenderTarget(), image -> WRITER.execute(() -> {
                 try (NativeImage img = image) {
                     Files.createDirectories(file.getParent());
                     img.writeToFile(file);

@@ -100,11 +100,13 @@ public final class NetheriteTests {
         BeaconBlockEntity beacon = helper.getBlockEntity(BEACON, BeaconBlockEntity.class);
         ContainerData data = data(beacon);
         data.set(0, 1); // level 1, without waiting for the beacon's own check
-        Player player = helper.makeMockServerPlayer(GameType.SURVIVAL);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         BeaconMenu menu = new BeaconMenu(0, player.getInventory(), data,
                 ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(BEACON)));
         menu.getSlot(0).set(new ItemStack(Items.IRON_INGOT));
-        return menu.updateEffects(Optional.of(effect), Optional.empty());
+        menu.updateEffects(Optional.of(effect), Optional.empty());
+        // Accepted = the payment was taken
+        return menu.getSlot(0).getItem().isEmpty();
     }
 
     private static void menu(GameTestHelper helper) {

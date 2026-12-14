@@ -7,7 +7,7 @@ import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -70,9 +70,9 @@ public final class AreaEffectTests {
     private static void spawns(GameTestHelper helper) {
         ironZone(helper);
         BlockPos pos = helper.absolutePos(CORNER);
-        check(helper, AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityTypes.ZOMBIE), "a zombie can spawn in the zone");
-        check(helper, AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityTypes.CREEPER), "a creeper can spawn in the zone");
-        check(helper, !AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityTypes.COW), "a cow cannot spawn in the zone");
+        check(helper, AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityType.ZOMBIE), "a zombie can spawn in the zone");
+        check(helper, AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityType.CREEPER), "a creeper can spawn in the zone");
+        check(helper, !AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityType.COW), "a cow cannot spawn in the zone");
         helper.succeed();
     }
 
@@ -104,11 +104,11 @@ public final class AreaEffectTests {
 
     /** Spawns a villager at CORNER with one trade, starts trading and returns the price the player sees. */
     private static int tradePrice(GameTestHelper helper, int baseCost) {
-        Villager villager = helper.spawn(EntityTypes.VILLAGER, CORNER);
+        Villager villager = helper.spawn(EntityType.VILLAGER, CORNER);
         MerchantOffers offers = villager.getOffers();
         offers.clear();
         offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, baseCost), new ItemStack(Items.BREAD), 12, 1, 0.05F));
-        Player player = helper.makeMockServerPlayer(GameType.SURVIVAL);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         try {
             Method update = Villager.class.getDeclaredMethod("updateSpecialPrices", Player.class);
             update.setAccessible(true);
@@ -146,7 +146,7 @@ public final class AreaEffectTests {
         ModConfigs.FASTER_CROPS.set(false);
         ModConfigs.VILLAGER_DISCOUNTS.set(false);
         try {
-            check(helper, !AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityTypes.ZOMBIE), "monsters still blocked when disabled");
+            check(helper, !AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityType.ZOMBIE), "monsters still blocked when disabled");
             helper.setBlock(CORNER, Blocks.SUGAR_CANE);
             randomTick(helper, CORNER);
             check(helper, helper.getBlockState(CORNER).getValue(SugarCaneBlock.AGE) == 1, "plants still grow faster when disabled");
@@ -158,11 +158,11 @@ public final class AreaEffectTests {
         }
         ModConfigs.FIFTH_LAYER.set(false);
         try {
-            check(helper, !AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityTypes.ZOMBIE), "zones still work without the 5th layer");
+            check(helper, !AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityType.ZOMBIE), "zones still work without the 5th layer");
         } finally {
             ModConfigs.FIFTH_LAYER.set(true);
         }
-        check(helper, AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityTypes.ZOMBIE), "zone not back after enabling again");
+        check(helper, AreaEffects.blocksSpawn(helper.getLevel(), pos, EntityType.ZOMBIE), "zone not back after enabling again");
         helper.succeed();
     }
 

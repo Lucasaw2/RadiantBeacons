@@ -8,8 +8,8 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
-iconFile = "logo.png"
-iconBlur = false
+logoFile = "logo.png"
+logoBlur = false
 displayURL = "https://github.com/Lucasaw2/RadiantBeacons"
 description = '''
 A rework of the vanilla beacon: every mineral of the pyramid gives its own bonus, a 5th pyramid layer unlocks area effects (no monster spawns, faster crops, villager discounts) and you can preview the beacon's range.

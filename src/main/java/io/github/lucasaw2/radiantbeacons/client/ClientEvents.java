@@ -21,6 +21,6 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onWorldGeometry(SubmitCustomGeometryEvent event) {
-        RangePreview.render(Minecraft.getInstance().gameRenderer.mainCamera(), event.getPoseStack(), event.getSubmitNodeCollector());
+        RangePreview.render(Minecraft.getInstance().gameRenderer.getMainCamera(), event.getPoseStack(), event.getSubmitNodeCollector());
     }
 }

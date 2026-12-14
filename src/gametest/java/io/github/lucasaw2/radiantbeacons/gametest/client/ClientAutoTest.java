@@ -75,7 +75,7 @@ public final class ClientAutoTest {
             mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
             mc.options.save();
         }
-        if (!worldRequested && mc.gui.screen() instanceof TitleScreen) {
+        if (!worldRequested && mc.screen instanceof TitleScreen) {
             worldRequested = true;
             createWorld(mc);
             return;
@@ -88,8 +88,8 @@ public final class ClientAutoTest {
             mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
             plan();
         }
-        if (mc.gui.screen() instanceof PauseScreen) {
-            mc.gui.setScreen(null);
+        if (mc.screen instanceof PauseScreen) {
+            mc.setScreen(null);
         }
         if (ticksInWorld < 100 || wait-- > 0) {
             return;
@@ -113,7 +113,7 @@ public final class ClientAutoTest {
                 new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT);
         mc.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(12345L, false, false),
                 registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
-                mc.gui.screen());
+                mc.screen);
     }
 
     // ------------------------------------------------------------------ the test
@@ -138,7 +138,7 @@ public final class ClientAutoTest {
             List<NetheriteEffectButton> buttons = netheriteButtons();
             check(buttons.size() == 4, "the beacon screen shows 4 netherite buttons (" + buttons.size() + ")");
             check(!buttons.isEmpty() && buttons.stream().allMatch(b -> b.active), "netherite buttons are clickable with 22% netherite");
-            if (Minecraft.getInstance().gui.screen() instanceof BeaconScreenAccess access) {
+            if (Minecraft.getInstance().screen instanceof BeaconScreenAccess access) {
                 access.radiantbeacons$selectPrimary(MobEffects.NIGHT_VISION);
             }
         });
@@ -205,11 +205,11 @@ public final class ClientAutoTest {
             }
         });
         step("check screen (" + label + ")", 5, () ->
-                check(Minecraft.getInstance().gui.screen() instanceof BeaconScreen, "the beacon screen opens (" + label + ")"));
+                check(Minecraft.getInstance().screen instanceof BeaconScreen, "the beacon screen opens (" + label + ")"));
     }
 
     private static BeaconStatsButton statsButton() {
-        if (Minecraft.getInstance().gui.screen() instanceof BeaconScreen screen) {
+        if (Minecraft.getInstance().screen instanceof BeaconScreen screen) {
             for (var child : screen.children()) {
                 if (child instanceof BeaconStatsButton button) {
                     return button;
@@ -221,7 +221,7 @@ public final class ClientAutoTest {
 
     private static List<NetheriteEffectButton> netheriteButtons() {
         List<NetheriteEffectButton> buttons = new ArrayList<>();
-        if (Minecraft.getInstance().gui.screen() instanceof BeaconScreen screen) {
+        if (Minecraft.getInstance().screen instanceof BeaconScreen screen) {
             screen.children().forEach(child -> {
                 if (child instanceof NetheriteEffectButton button) {
                     buttons.add(button);
@@ -243,12 +243,12 @@ public final class ClientAutoTest {
 
     private static void shot(String name) {
         step("clean before " + name, 4, () -> {
-            Minecraft.getInstance().gui.hud.getChat().clearMessages(false);
-            Minecraft.getInstance().gui.toastManager().clear();
+            Minecraft.getInstance().gui.getChat().clearMessages(false);
+            Minecraft.getInstance().getToastManager().clear();
         });
         step("screenshot " + name, 5, () -> {
             Minecraft mc = Minecraft.getInstance();
-            Screenshot.grab(mc.gameDirectory, name + ".png", mc.gameRenderer.mainRenderTarget(), 1, message -> info("screenshot " + name + ".png"));
+            Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), 1, message -> info("screenshot " + name + ".png"));
         });
     }
 
