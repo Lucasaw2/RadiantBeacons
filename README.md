@@ -9,6 +9,7 @@ A **vanilla+** NeoForge mod for Minecraft **26.4** that reworks the vanilla beac
 - **5th pyramid layer** – an 11x11 layer under a full pyramid unlocks the **area effects**:
   no monster spawns, faster crops and villager discounts in the beacon's range.
 - **Range preview** – see how far your beacon reaches.
+- **Beacon stats** – an "i" in the beacon screen shows everything your pyramid gives.
 
 Every feature can be turned off in the config. Work in progress: see [CHANGELOG.md](CHANGELOG.md).
 

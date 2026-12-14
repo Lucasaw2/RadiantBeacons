@@ -46,6 +46,7 @@ public final class GameTests {
             AreaEffectTests.init();
             NetheriteTests.init();
             RangePreviewTests.init();
+            BeaconStatsTests.init();
         }
     }
 

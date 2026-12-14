@@ -204,6 +204,9 @@ public final class ShowcaseRecorder {
         });
         step("hide the range text", 1, () -> Minecraft.getInstance().gui.hud.setOverlayMessage(Component.empty(), false));
         shot("beacon_screen");
+        step("hover the stats", 10, MouseMover::moveToBeaconStats);
+        shot("beacon_stats");
+        step("mouse away", 2, () -> MouseMover.moveTo(0, 0));
         step("close", 10, () -> Minecraft.getInstance().player.closeContainer());
 
         // 3. The range preview, seen from above

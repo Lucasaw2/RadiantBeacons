@@ -20,6 +20,7 @@ public final class ModConfigs {
 
     // Client
     public static final ModConfigSpec.BooleanValue RANGE_PREVIEW;
+    public static final ModConfigSpec.BooleanValue BEACON_STATS;
 
     // Features (gameplay)
     public static final ModConfigSpec.BooleanValue MINERAL_BONUSES;
@@ -46,6 +47,9 @@ public final class ModConfigs {
         RANGE_PREVIEW = client
                 .comment("Show the beacon's range (a frame in the world, level and range above the hotbar) when you look at it")
                 .define("rangePreview", true);
+        BEACON_STATS = client
+                .comment("Show an \"i\" in the beacon screen: the mouse over it shows level, range, duration, area effects and minerals")
+                .define("beaconStats", true);
         CLIENT_SPEC = client.build();
 
         var common = new ModConfigSpec.Builder();
@@ -167,5 +171,9 @@ public final class ModConfigs {
 
     public static boolean rangePreview() {
         return RANGE_PREVIEW.getAsBoolean();
+    }
+
+    public static boolean beaconStats() {
+        return BEACON_STATS.getAsBoolean();
     }
 }

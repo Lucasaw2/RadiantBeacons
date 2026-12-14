@@ -2,8 +2,9 @@ package io.github.lucasaw2.radiantbeacons.mixin.client;
 
 import io.github.lucasaw2.radiantbeacons.beacon.Mineral;
 import io.github.lucasaw2.radiantbeacons.beacon.NetheriteEffects;
-import io.github.lucasaw2.radiantbeacons.beacon.PyramidScan;
+import io.github.lucasaw2.radiantbeacons.beacon.BeaconStats;
 import io.github.lucasaw2.radiantbeacons.client.BeaconScreenAccess;
+import io.github.lucasaw2.radiantbeacons.client.BeaconStatsButton;
 import io.github.lucasaw2.radiantbeacons.client.NetheriteEffectButton;
 import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -46,6 +47,9 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
     @Unique private static final int RB$INNER_TOP = 15;
     @Unique private static final int RB$INNER_BOTTOM = 159;
     @Unique private static final int RB$BUTTONS_TOP = RB$INNER_TOP + 22;
+    // The "i" of the stats, in the empty bottom-right corner of the "Secondary Power" area
+    @Unique private static final int RB$STATS_X = 207;
+    @Unique private static final int RB$STATS_Y = 83;
 
     // Colors measured on the vanilla beacon screen
     @Unique private static final int RB$BLACK = 0xFF000000;
@@ -66,6 +70,12 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
     /** Share of netherite in the pyramid (0 to 1), or -1 when unknown. */
     @Unique
     private double radiantbeacons$netherite = -1;
+    @Unique
+    private @Nullable BeaconStatsButton radiantbeacons$statsButton;
+    @Unique
+    private @Nullable BeaconStats radiantbeacons$stats;
+    @Unique
+    private int radiantbeacons$refresh;
 
     private BeaconScreenMixin(BeaconMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -77,13 +87,19 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
     @Inject(method = "init", at = @At("TAIL"))
     private void radiantbeacons$addNetheriteTab(CallbackInfo ci) {
         radiantbeacons$buttons.clear();
-        if (!NetheriteEffects.enabled()) {
-            return;
-        }
+        radiantbeacons$statsButton = null;
+        radiantbeacons$stats = null;
         // The vanilla screen does not know where its beacon is: it is the block the player just clicked
         if (minecraft.hitResult instanceof BlockHitResult hit && minecraft.level != null
                 && minecraft.level.getBlockState(hit.getBlockPos()).is(Blocks.BEACON)) {
             radiantbeacons$beacon = hit.getBlockPos();
+        }
+        if (ModConfigs.beaconStats() && radiantbeacons$beacon != null) {
+            radiantbeacons$statsButton = new BeaconStatsButton(leftPos + RB$STATS_X, topPos + RB$STATS_Y);
+            addRenderableWidget(radiantbeacons$statsButton);
+        }
+        if (!NetheriteEffects.enabled()) {
+            return;
         }
         int buttonX = leftPos + RB$INNER_LEFT + (RB$INNER_RIGHT - RB$INNER_LEFT - 22) / 2;
         for (int i = 0; i < NetheriteEffects.EFFECTS.size(); i++) {
@@ -99,18 +115,26 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
         return (int) Math.round(ModConfigs.netheriteThreshold() * 100);
     }
 
+    /** Runs every tick: the pyramid is counted again when the level changes, and every half second. */
     @Inject(method = "updateButtons", at = @At("TAIL"))
     private void radiantbeacons$updateNetheriteButtons(CallbackInfo ci) {
-        if (radiantbeacons$buttons.isEmpty()) {
+        if (radiantbeacons$buttons.isEmpty() && radiantbeacons$statsButton == null) {
             return;
         }
         int levels = menu.getLevels();
+        if (radiantbeacons$beacon != null && minecraft.level != null
+                && (radiantbeacons$stats == null || radiantbeacons$stats.levels() != levels || --radiantbeacons$refresh <= 0)) {
+            radiantbeacons$refresh = 10;
+            radiantbeacons$stats = BeaconStats.of(minecraft.level, radiantbeacons$beacon, Math.max(levels, 0));
+            if (radiantbeacons$statsButton != null) {
+                radiantbeacons$statsButton.update(radiantbeacons$stats);
+            }
+        }
         radiantbeacons$netherite = -1;
         boolean unlocked = false;
-        if (levels >= 1 && radiantbeacons$beacon != null && minecraft.level != null) {
-            var shares = PyramidScan.scan(minecraft.level, radiantbeacons$beacon, levels);
-            radiantbeacons$netherite = shares.get(Mineral.NETHERITE);
-            unlocked = NetheriteEffects.unlocked(shares);
+        if (levels >= 1 && radiantbeacons$stats != null) {
+            radiantbeacons$netherite = radiantbeacons$stats.shares().get(Mineral.NETHERITE);
+            unlocked = radiantbeacons$stats.netheriteUnlocked();
         }
         for (int i = 0; i < radiantbeacons$buttons.size(); i++) {
             radiantbeacons$buttons.get(i).update(unlocked, Objects.equals(primary, NetheriteEffects.EFFECTS.get(i)));

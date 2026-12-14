@@ -2,6 +2,9 @@ package io.github.lucasaw2.radiantbeacons.gametest.client;
 
 import io.github.lucasaw2.radiantbeacons.RadiantBeacons;
 import io.github.lucasaw2.radiantbeacons.client.BeaconScreenAccess;
+import io.github.lucasaw2.radiantbeacons.client.BeaconStatsButton;
+import io.github.lucasaw2.radiantbeacons.beacon.BeaconStats;
+import io.github.lucasaw2.radiantbeacons.beacon.Mineral;
 import io.github.lucasaw2.radiantbeacons.beacon.BeaconInfo;
 import io.github.lucasaw2.radiantbeacons.client.NetheriteEffectButton;
 import io.github.lucasaw2.radiantbeacons.client.RangePreview;
@@ -140,6 +143,18 @@ public final class ClientAutoTest {
             }
         });
         shot("beacon_netherite_unlocked");
+        step("check stats", 10, () -> {
+            BeaconStatsButton button = statsButton();
+            check(button != null, "the beacon screen shows the stats \"i\"");
+            BeaconStats stats = button == null ? null : button.shown();
+            check(stats != null && stats.levels() == 1, "the stats show level 1 (" + stats + ")");
+            check(stats != null && Math.abs(stats.shares().get(Mineral.NETHERITE) - 2 / 9.0) < 1e-6,
+                    "the stats show 22% netherite");
+            check(stats != null && Math.round(stats.range()) == 28, "the stats show range 28 (20 + 39% iron)");
+            MouseMover.moveToBeaconStats();
+        });
+        shot("beacon_stats");
+        step("mouse away", 2, () -> MouseMover.moveTo(0, 0));
         step("close", 5, () -> Minecraft.getInstance().player.closeContainer());
         step("remove one netherite (1 of 9)", 100, () -> command("setblock 0 -60 4 minecraft:iron_block"));
         openBeacon("locked");
@@ -191,6 +206,17 @@ public final class ClientAutoTest {
         });
         step("check screen (" + label + ")", 5, () ->
                 check(Minecraft.getInstance().gui.screen() instanceof BeaconScreen, "the beacon screen opens (" + label + ")"));
+    }
+
+    private static BeaconStatsButton statsButton() {
+        if (Minecraft.getInstance().gui.screen() instanceof BeaconScreen screen) {
+            for (var child : screen.children()) {
+                if (child instanceof BeaconStatsButton button) {
+                    return button;
+                }
+            }
+        }
+        return null;
     }
 
     private static List<NetheriteEffectButton> netheriteButtons() {

@@ -21,3 +21,6 @@
   effects, they can be combined with Regeneration or their own level II at level 4.
 - Range preview: look at a beacon to see its zone as a frame in the world (green when the area effects work), a line on
   the ground at the border, and its level and range above the hotbar. Can be turned off in the client config.
+- Beacon stats: an "i" in the beacon screen. The mouse over it shows the level, range, effect duration, area effects
+  (with their strength) and the share of each mineral. It stays inside the beacon window, so it never goes under JEI.
+  Can be turned off in the client config.
