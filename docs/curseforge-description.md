@@ -5,9 +5,9 @@
 ### 📦 Versions
 | Loader | Minecraft | Also needs |
 |---|---|---|
-| **NeoForge** | 26.4 (beta) | — |
+| **NeoForge** | 26.1, 26.1.1, 26.1.2 (one file), 26.2, 26.3, 26.4 (beta) | — |
 
-Install it on the **client and the server**.
+Same features, balance and translations on every version. Install it on the **client and the server**.
 
 ### 💎 Mixed pyramids: every mineral counts
 Build your pyramid with any mix of iron, gold, emerald, diamond and netherite blocks. Each mineral gives its own bonus, **in proportion to its share of the pyramid**: half iron gives half the iron bonus.
@@ -55,7 +55,7 @@ Move the mouse over the small **"i"** of the beacon screen to see everything you
 ### ⚙️ Config & datapacks
 **Every feature can be turned off**, one by one: mineral bonuses, 5th layer, netherite effects, each area effect, range preview and beacon stats. Every number can be changed (iron, gold, emerald and diamond bonuses, netherite share, crop speed, discount).
 
-- Gameplay: `config/radiantbeacons-synced.toml` — decided by the server and sent to the players
+- Gameplay: `config/radiantbeacons-synced.toml` — decided by the server and sent to the players (before Minecraft 26.3: `serverconfig/radiantbeacons-server.toml` in each world)
 - Client: `config/radiantbeacons-client.toml` (range preview, beacon stats)
 - Datapacks: which blocks count as each mineral (`radiantbeacons:beacon_minerals/*` block tags) and which plants grow faster (`radiantbeacons:area_growth`)
 

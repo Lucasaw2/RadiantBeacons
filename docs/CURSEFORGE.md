@@ -41,10 +41,10 @@ Paste `docs/curseforge-description.md` in the description editor (Markdown mode)
 repository, so the repository must be public and pushed first.
 
 ## File upload
-- File: `build/libs/radiant-beacons-neoforge-<version>+mc26.4.jar` (not the `-sources` one)
-- Display name: `Radiant Beacons <version>`
-- Release type: Beta while NeoForge 26.4 is in beta, then Release
-- Game version: 26.4 — Mod loader: NeoForge — Java 25 — Environment: Client & Server
+- File: `jars/<Minecraft version>/radiant-beacons-neoforge-<version>+mc<Minecraft version>.jar` (built on the branch of that version: `main` = 26.4, `mc/26.3`, `mc/26.2`, `mc/26.1`)
+- Display name: `Radiant Beacons <version> (<Minecraft version>)`
+- Release type: Beta for 26.4 (its NeoForge is still in beta), Release for the others
+- Game versions: the branch's version (`mc/26.1`: tick 26.1, 26.1.1 and 26.1.2) — Mod loader: NeoForge — Java 25 — Environment: Client & Server
 - Changelog: copy the section of that version in `CHANGELOG.md`
 
 ---
