@@ -7,7 +7,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
@@ -27,6 +26,7 @@ public class BeaconStatsButton extends AbstractButton {
     public static final int SIZE = 12;
 
     private BeaconStats shown;
+    private List<Component> lines = List.of();
 
     public BeaconStatsButton(int x, int y) {
         super(x, y, SIZE, SIZE, Component.translatable("radiantbeacons.stats.title"));
@@ -42,15 +42,18 @@ public class BeaconStatsButton extends AbstractButton {
     public void update(BeaconStats stats) {
         if (!stats.equals(shown)) {
             shown = stats;
-            List<Component> lines = lines(stats);
-            MutableComponent text = Component.empty();
-            for (int i = 0; i < lines.size(); i++) {
-                if (i > 0) {
-                    text.append("\n");
-                }
-                text.append(lines.get(i));
-            }
-            this.setTooltip(Tooltip.create(text));
+            lines = lines(stats);
+        }
+    }
+
+    /**
+     * Drawn next to the mouse and kept inside the screen. (A vanilla widget tooltip goes above or below the widget,
+     * and this one is too tall for that on small screens.)
+     */
+    @Override
+    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics) {
+        if (isHovered() && !lines.isEmpty()) {
+            graphics.setComponentTooltipForNextFrame(Minecraft.getInstance().font, lines, graphics.mouseX(), graphics.mouseY());
         }
     }
 
@@ -109,12 +112,29 @@ public class BeaconStatsButton extends AbstractButton {
         lines.add(Component.translatable("radiantbeacons.stats.pyramid").withStyle(ChatFormatting.YELLOW));
         List<Mineral> minerals = new ArrayList<>(List.of(Mineral.values()));
         minerals.sort(Comparator.comparingDouble((Mineral m) -> stats.shares().get(m)).reversed());
+        // 3 minerals per line, so the tooltip fits on small screens
+        MutableComponent line = null;
+        int onLine = 0;
         for (Mineral mineral : minerals) {
             double share = stats.shares().get(mineral);
-            if (share > 0) {
-                lines.add(bullet(Component.translatable("radiantbeacons.stats.share",
-                        Component.translatable("radiantbeacons.mineral." + mineral.name().toLowerCase()), percent(share))));
+            if (share <= 0) {
+                continue;
             }
+            Component entry = Component.translatable("radiantbeacons.stats.share",
+                    Component.translatable("radiantbeacons.mineral." + mineral.name().toLowerCase()), percent(share));
+            if (line == null) {
+                line = Component.literal(" ").append(entry);
+            } else {
+                line.append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY)).append(entry);
+            }
+            if (++onLine == 3) {
+                lines.add(line);
+                line = null;
+                onLine = 0;
+            }
+        }
+        if (line != null) {
+            lines.add(line);
         }
         return lines;
     }
