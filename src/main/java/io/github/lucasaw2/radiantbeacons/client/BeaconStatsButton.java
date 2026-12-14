@@ -51,9 +51,9 @@ public class BeaconStatsButton extends AbstractButton {
      * and this one is too tall for that on small screens.)
      */
     @Override
-    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics) {
+    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (isHovered() && !lines.isEmpty()) {
-            graphics.setComponentTooltipForNextFrame(Minecraft.getInstance().font, lines, graphics.mouseX(), graphics.mouseY());
+            graphics.setComponentTooltipForNextFrame(Minecraft.getInstance().font, lines, mouseX, mouseY);
         }
     }
 
@@ -159,17 +159,17 @@ public class BeaconStatsButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics) {
+    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         int x0 = getX(), y0 = getY(), x1 = x0 + width, y1 = y0 + height;
         // A small vanilla-like button: black outline, light top-left edge, dark bottom-right edge
         graphics.fill(x0, y0, x1, y1, 0xFF000000);
-        graphics.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, isHighlighted() ? 0xFF8C8CD0 : 0xFF8B8B8B);
+        graphics.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, isHoveredOrFocused() ? 0xFF8C8CD0 : 0xFF8B8B8B);
         graphics.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 2, 0xFFFFFFFF);
         graphics.fill(x0 + 1, y0 + 1, x0 + 2, y1 - 1, 0xFFFFFFFF);
         graphics.fill(x0 + 2, y1 - 2, x1 - 1, y1 - 1, 0xFF373737);
         graphics.fill(x1 - 2, y0 + 2, x1 - 1, y1 - 1, 0xFF373737);
         var font = Minecraft.getInstance().font;
-        graphics.centeredText(font, "i", x0 + width / 2 + 1, y0 + 2, isHighlighted() ? 0xFFFFFF55 : 0xFFFFFFFF);
+        graphics.centeredText(font, "i", x0 + width / 2 + 1, y0 + 2, isHoveredOrFocused() ? 0xFFFFFF55 : 0xFFFFFFFF);
     }
 
     @Override

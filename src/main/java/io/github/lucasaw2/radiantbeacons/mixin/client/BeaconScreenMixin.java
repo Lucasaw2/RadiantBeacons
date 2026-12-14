@@ -143,8 +143,8 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
 
     /** Drawn just before the beacon window itself, so the window covers the right edge of the tab. */
     @Inject(method = "extractBackground", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
-    private void radiantbeacons$drawNetheriteTab(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
+    private void radiantbeacons$drawNetheriteTab(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         if (radiantbeacons$buttons.isEmpty()) {
             return;
         }

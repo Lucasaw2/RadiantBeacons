@@ -2,7 +2,7 @@ package io.github.lucasaw2.radiantbeacons.client;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
@@ -56,10 +56,10 @@ public class NetheriteEffectButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics) {
-        Identifier sprite = !active ? DISABLED : selected ? SELECTED : isHighlighted() ? HIGHLIGHTED : NORMAL;
-        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, getX(), getY(), width, height);
-        graphics.blitSprite(GuiPipeline.TEXTURED, icon, getX() + 2, getY() + 2, 18, 18);
+    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        Identifier sprite = !active ? DISABLED : selected ? SELECTED : isHoveredOrFocused() ? HIGHLIGHTED : NORMAL;
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, getX(), getY(), width, height);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, getX() + 2, getY() + 2, 18, 18);
     }
 
     @Override
