@@ -43,6 +43,14 @@ neoForge {
         }
 
         // Plays the game by itself: opens the beacon screen for real, checks it and takes screenshots (runs/autotest)
+        recordShowcase {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('runs/showcase')
+            systemProperty 'radiantbeacons.showcase', 'true'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+
         clientAutoTest {
             client()
             sourceSet = sourceSets.gametest
