@@ -1,5 +1,7 @@
 # Radiant Beacons
 
+![Radiant Beacons](docs/banner.png)
+
 A **vanilla+** NeoForge mod for Minecraft **26.4** that reworks the vanilla beacon. No new block, no fuel:
 
 - **Mineral bonuses** – every mineral of the pyramid (iron, gold, emerald, diamond, netherite) gives its own bonus,
