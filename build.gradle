@@ -1,7 +1,8 @@
 plugins {
     id 'java-library'
     id 'idea'
-    id 'net.neoforged.moddev' version '2.0.149'
+    // Minecraft 26.x is not obfuscated: this Loom plugin works with Mojang names directly (no remapping)
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -12,99 +13,106 @@ version = "${mod_version}+mc${minecraft_version}"
 group = mod_group_id
 
 base {
-    archivesName = 'radiant-beacons-neoforge'
+    archivesName = 'radiant-beacons-fabric'
 }
 
 // Minecraft 26.x runs on Java 25
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-// Automated in-game tests (GameTests). Kept out of the released jar.
+// Automated in-game tests (GameTests, client auto test, showcase). Kept out of the released jar:
+// in dev runs they are a second small mod, "radiantbeacons_gametest".
 sourceSets {
     gametest {
-        compileClasspath += sourceSets.main.output
-        runtimeClasspath += sourceSets.main.output
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
     }
 }
 
-neoForge {
-    version = project.neo_version
-    addModdingDependenciesTo(sourceSets.gametest)
+loom {
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        "${mod_id}_gametest" {
+            sourceSet sourceSets.gametest
+        }
+    }
 
     runs {
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-            logLevel = org.slf4j.event.Level.INFO
-        }
-
         client {
             client()
-            sourceSet = sourceSets.gametest
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            source sourceSets.gametest
+            runDir 'run'
         }
 
         // Plays the game by itself: opens the beacon screen for real, checks it and takes screenshots (runs/autotest)
-        recordShowcase {
-            client()
-            sourceSet = sourceSets.gametest
-            gameDirectory = project.file('runs/showcase')
-            systemProperty 'radiantbeacons.showcase', 'true'
-            programArguments.addAll('--width', '1280', '--height', '720')
-        }
-
         clientAutoTest {
             client()
-            sourceSet = sourceSets.gametest
-            gameDirectory = project.file('runs/autotest')
-            systemProperty 'radiantbeacons.autotest', 'true'
-            programArguments.addAll('--width', '1280', '--height', '720')
+            source sourceSets.gametest
+            runDir 'runs/autotest'
+            vmArg '-Dradiantbeacons.autotest=true'
+            programArgs '--width', '1280', '--height', '720'
+        }
+
+        // Plays short scenes by itself for the screenshots and GIFs of the CurseForge page (runs/showcase)
+        recordShowcase {
+            client()
+            source sourceSets.gametest
+            runDir 'runs/showcase'
+            vmArg '-Dradiantbeacons.showcase=true'
+            programArgs '--width', '1280', '--height', '720'
         }
 
         server {
             server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            runDir 'run'
         }
 
+        // Starts a server, runs every GameTest of the mod, then stops (fails the build if a test fails)
         gameTestServer {
-            type = 'gameTestServer'
-            sourceSet = sourceSets.gametest
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
-            sourceSet(sourceSets.gametest)
+            server()
+            source sourceSets.gametest
+            runDir 'run/gametestserver'
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${project.layout.buildDirectory.file('gametest/report.xml').get().asFile}"
         }
     }
 }
 
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
-    gametestRuntimeClasspath.extendsFrom localRuntime
+repositories {
+    // Forge Config API Port (NeoForge config system on Fabric)
+    maven {
+        url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
+        content {
+            includeGroup 'fuzs.forgeconfigapiport'
+        }
+    }
 }
 
-// Fills ${...} placeholders in src/main/templates (neoforge.mods.toml)
-var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
+}
+
+// Fills ${...} placeholders in fabric.mod.json
+processResources {
     var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            neo_version_range      : neo_version_range,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : project.version,
-            mod_authors            : mod_authors,
+            minecraft_version_range   : minecraft_version_range,
+            fabric_loader_version     : fabric_loader_version,
+            fabric_api_version_range  : fabric_api_version_range,
+            forgeconfigapiport_version: forgeconfigapiport_version,
+            mod_id                    : mod_id,
+            mod_name                  : mod_name,
+            mod_license               : mod_license,
+            mod_version               : project.version,
     ]
     inputs.properties replaceProperties
-    expand replaceProperties
-    from 'src/main/templates'
-    into 'build/generated/sources/modMetadata'
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
 }
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
 
 def licenceFileName = "LICENSE_${mod_id}"
 tasks.named('jar', Jar) {
@@ -118,6 +126,7 @@ java {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.release = 25
 }
 
 idea {

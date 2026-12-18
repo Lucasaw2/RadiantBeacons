@@ -24,10 +24,6 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -43,7 +39,6 @@ import java.util.List;
  * checks the Netherite panel (unlocked with 22% netherite, locked with 11%), with screenshots.
  * The game is always muted. Results: runs/autotest/autotest/report.txt and runs/autotest/screenshots/*.png
  */
-@EventBusSubscriber(modid = RadiantBeacons.MOD_ID, value = Dist.CLIENT)
 public final class ClientAutoTest {
     private static final boolean ENABLED = Boolean.getBoolean("radiantbeacons.autotest");
 
@@ -64,8 +59,7 @@ public final class ClientAutoTest {
     private ClientAutoTest() {
     }
 
-    @SubscribeEvent
-    public static void onTick(ClientTickEvent.Post event) {
+    public static void onTick() {
         if (!ENABLED) {
             return;
         }
