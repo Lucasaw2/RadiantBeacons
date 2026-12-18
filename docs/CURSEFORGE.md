@@ -48,10 +48,10 @@ Paste `docs/curseforge-description.md` in the description editor (Markdown mode)
 repository, so the repository must be public and pushed first.
 
 ## File upload
-- File: `jars/<Minecraft version>/radiant-beacons-<loader>-<version>+mc<Minecraft version>.jar` (built on the branch of that version: `main` = NeoForge 26.4, `mc/26.3`, `mc/26.2`, `mc/26.1`, `fabric/26.4`)
+- File: `jars/<NeoForge or Fabric>/<Minecraft version>/radiant-beacons-<loader>-<version>+mc<Minecraft version>.jar` (built on the branch of that version: `main` = NeoForge 26.4, `mc/26.3`, `mc/26.2`, `mc/26.1`, `fabric/26.4`)
 - Display name: `Radiant Beacons <version> (<Minecraft version>)` for NeoForge, `Radiant Beacons <version> (Fabric <Minecraft version>)` for Fabric
 - Release type: Beta for NeoForge 26.4 (its NeoForge is still in beta), Release for Fabric 26.4, Release for the others (a project needs at least one Release file to show in the CurseForge App)
-- Game versions: the branch's version (`mc/26.1`: tick 26.1, 26.1.1 and 26.1.2) — Mod loader: NeoForge or Fabric — Java 25 — Environment: Client & Server
+- Game versions: the branch's version (`mc/26.1`: tick 26.1, 26.1.1 and 26.1.2; `main` and `fabric/26.4`: tick 26.4 and 26.4.1, tested on both) — Mod loader: NeoForge or Fabric — Java 25 — Environment: Client & Server
 - Changelog (required by CurseForge): copy the section of that version in `CHANGELOG.md`
 
 ---
