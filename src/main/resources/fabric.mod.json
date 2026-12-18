@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "A rework of the vanilla beacon: every mineral of the pyramid gives its own bonus, a 5th pyramid layer unlocks area effects (no monster spawns, faster crops, villager discounts) and you can preview the beacon's range.",
+  "authors": [
+    "Lucasaw2"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Lucasaw2/RadiantBeacons",
+    "sources": "https://github.com/Lucasaw2/RadiantBeacons",
+    "issues": "https://github.com/Lucasaw2/RadiantBeacons/issues"
+  },
+  "license": "${mod_license}",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.lucasaw2.radiantbeacons.RadiantBeacons"
+    ],
+    "client": [
+      "io.github.lucasaw2.radiantbeacons.client.RadiantBeaconsClient"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "${minecraft_version_range}",
+    "java": ">=25",
+    "fabric-api": "${fabric_api_version_range}",
+    "forgeconfigapiport": "${forgeconfigapiport_version_range}"
+  }
+}
