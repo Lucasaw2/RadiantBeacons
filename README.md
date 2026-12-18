@@ -2,7 +2,7 @@
 
 ![Radiant Beacons](docs/banner.png)
 
-A **vanilla+** Fabric mod for Minecraft **26.4** that reworks the vanilla beacon. No new block, no fuel:
+A **vanilla+** Fabric mod for Minecraft **26.4 and 26.4.1** that reworks the vanilla beacon. No new block, no fuel:
 
 - **Mineral bonuses** – every mineral of the pyramid (iron, gold, emerald, diamond, netherite) gives its own bonus,
   in proportion to its share of the pyramid. Metals from other mods work through block tags.
