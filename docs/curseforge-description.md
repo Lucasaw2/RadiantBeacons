@@ -6,7 +6,7 @@
 | Loader | Minecraft | Also needs |
 |---|---|---|
 | **NeoForge** | 26.1, 26.1.1, 26.1.2 (one file), 26.2, 26.3, 26.4 and 26.4.1 (one file, beta) | — |
-| **Fabric** | 26.4 and 26.4.1 (one file) | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api), [Forge Config API Port](https://www.curseforge.com/minecraft/mc-mods/forge-config-api-port) |
+| **Fabric** | 26.1, 26.1.1, 26.1.2 (one file), 26.2, 26.3, 26.4 and 26.4.1 (one file) | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api), [Forge Config API Port](https://www.curseforge.com/minecraft/mc-mods/forge-config-api-port) |
 
 Same features, balance and translations on every version. Install it on the **client and the server**.
 
@@ -56,7 +56,7 @@ Move the mouse over the small **"i"** of the beacon screen to see everything you
 ### ⚙️ Config & datapacks
 **Every feature can be turned off**, one by one: mineral bonuses, 5th layer, netherite effects, each area effect, range preview and beacon stats. Every number can be changed (iron, gold, emerald and diamond bonuses, netherite share, crop speed, discount).
 
-- Gameplay: `config/radiantbeacons-synced.toml` — decided by the server and sent to the players (before Minecraft 26.3: `serverconfig/radiantbeacons-server.toml` in each world)
+- Gameplay: `config/radiantbeacons-synced.toml` — decided by the server and sent to the players (before Minecraft 26.3 on NeoForge: `serverconfig/radiantbeacons-server.toml` in each world; before 26.4 on Fabric: `config/radiantbeacons-server.toml`)
 - Client: `config/radiantbeacons-client.toml` (range preview, beacon stats)
 - Datapacks: which blocks count as each mineral (`radiantbeacons:beacon_minerals/*` block tags) and which plants grow faster (`radiantbeacons:area_growth`)
 
