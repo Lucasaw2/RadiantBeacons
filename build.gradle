@@ -96,6 +96,47 @@ dependencies {
     implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
 }
 
+// Checks with the RELEASE jar, like a player: a real Fabric game (no dev tools) with only the mod, Fabric API,
+// Forge Config API Port and the small test mod. Another Minecraft version can be tested with the same jar:
+//   gradlew runProductionGameTests runProductionAutoTest -Pprod_minecraft_version=26.4.1 -Pprod_fabric_api_version=0.169.5+26.4.1
+def prodMinecraftVersion = providers.gradleProperty('prod_minecraft_version').orElse(minecraft_version)
+def prodFabricApiVersion = providers.gradleProperty('prod_fabric_api_version').orElse(fabric_api_version)
+configurations {
+    productionMods {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+dependencies {
+    productionMods prodFabricApiVersion.map { "net.fabricmc.fabric-api:fabric-api:${it}" }
+    productionMods "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
+    // Runs the GameTests on the server (not part of the Fabric API jar that players download)
+    productionMods prodFabricApiVersion.map { fabricApi.module('fabric-gametest-api-v1', it) }
+}
+def gametestJar = tasks.register('gametestJar', Jar) {
+    archiveClassifier = 'gametest'
+    destinationDirectory = layout.buildDirectory.dir('gametestJar')
+    from sourceSets.gametest.output
+}
+
+// Runs every GameTest on a real Fabric server with the release jar (runs/production-server)
+tasks.register('runProductionGameTests', net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+    minecraftVersion = prodMinecraftVersion
+    loaderVersion = fabric_loader_version
+    mods.from(tasks.named('jar'), gametestJar, configurations.productionMods)
+    runDir = file('runs/production-server')
+    jvmArgs.addAll('-Dfabric-api.gametest', "-Dfabric-api.gametest.report-file=${project.layout.buildDirectory.file('gametest/production-report.xml').get().asFile}")
+}
+
+// Plays the client auto test in a real Fabric game with the release jar (runs/production, always muted)
+tasks.register('runProductionAutoTest', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    minecraftVersion = prodMinecraftVersion
+    mods.from(tasks.named('jar'), gametestJar, configurations.productionMods)
+    runDir = file('runs/production')
+    jvmArgs.add('-Dradiantbeacons.autotest=true')
+    programArgs.addAll('--width', '1280', '--height', '720')
+}
+
 // Fills ${...} placeholders in fabric.mod.json
 processResources {
     var replaceProperties = [
