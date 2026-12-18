@@ -33,7 +33,8 @@ MIT
 - Issues: https://github.com/Lucasaw2/RadiantBeacons/issues
 
 ## Relations (Relations tab)
-- Required: none (NeoForge only)
+- NeoForge files: none
+- Fabric files: Required **Fabric API** and **Forge Config API Port**
 - Optional: none
 
 ## Rules checked (2026-12-14, CurseForge Moderation Policies of 2026-10-22)
@@ -47,10 +48,10 @@ Paste `docs/curseforge-description.md` in the description editor (Markdown mode)
 repository, so the repository must be public and pushed first.
 
 ## File upload
-- File: `jars/<Minecraft version>/radiant-beacons-neoforge-<version>+mc<Minecraft version>.jar` (built on the branch of that version: `main` = 26.4, `mc/26.3`, `mc/26.2`, `mc/26.1`)
-- Display name: `Radiant Beacons <version> (<Minecraft version>)`
-- Release type: Beta for 26.4 (its NeoForge is still in beta), Release for the others (a project needs at least one Release file to show in the CurseForge App)
-- Game versions: the branch's version (`mc/26.1`: tick 26.1, 26.1.1 and 26.1.2) — Mod loader: NeoForge — Java 25 — Environment: Client & Server
+- File: `jars/<Minecraft version>/radiant-beacons-<loader>-<version>+mc<Minecraft version>.jar` (built on the branch of that version: `main` = NeoForge 26.4, `mc/26.3`, `mc/26.2`, `mc/26.1`, `fabric/26.4`)
+- Display name: `Radiant Beacons <version> (<Minecraft version>)` for NeoForge, `Radiant Beacons <version> (Fabric <Minecraft version>)` for Fabric
+- Release type: Beta for NeoForge 26.4 (its NeoForge is still in beta), Release for Fabric 26.4, Release for the others (a project needs at least one Release file to show in the CurseForge App)
+- Game versions: the branch's version (`mc/26.1`: tick 26.1, 26.1.1 and 26.1.2) — Mod loader: NeoForge or Fabric — Java 25 — Environment: Client & Server
 - Changelog (required by CurseForge): copy the section of that version in `CHANGELOG.md`
 
 ---
@@ -66,4 +67,4 @@ villageois. Un **aperçu de la portée** montre la zone dans le monde, et un **�
 toutes ses stats. Tout se désactive dans la config. Traduit en 9 langues.
 
 ## Future versions (ideas)
-- Fabric versions, and a 1.21.1 port (NeoForge and Fabric).
+- Fabric 26.3, 26.2 and 26.1, and a 1.21.1 port (NeoForge and Fabric).

@@ -11,7 +11,7 @@ A **vanilla+** NeoForge mod for Minecraft **26.4** that reworks the vanilla beac
 - **Range preview** – see how far your beacon reaches.
 - **Beacon stats** – an "i" in the beacon screen shows everything your pyramid gives.
 
-Other versions: Minecraft 26.3 (`mc/26.3`), 26.2 (`mc/26.2`) and 26.1, 26.1.1, 26.1.2 (`mc/26.1`, one jar for all three).
+Other versions: Minecraft 26.3 (`mc/26.3`), 26.2 (`mc/26.2`) and 26.1, 26.1.1, 26.1.2 (`mc/26.1`, one jar for all three). Fabric: 26.4 (`fabric/26.4`).
 
 Every feature can be turned off in the config. Work in progress: see [CHANGELOG.md](CHANGELOG.md).
 
