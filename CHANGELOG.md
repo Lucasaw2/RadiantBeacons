@@ -3,6 +3,7 @@
 ## 0.1.0 – 2026-12-14
 
 - First release. A config with an on/off switch for every feature, and translations in 9 languages.
+- Fabric version: needs Fabric API and Forge Config API Port (it gives Fabric the same config files as NeoForge).
 - Mineral bonuses, in proportion to each mineral's share of the pyramid:
   - iron: more range (full iron pyramid: +50%),
   - gold: effects last longer after leaving the range (full gold pyramid: +60 seconds),

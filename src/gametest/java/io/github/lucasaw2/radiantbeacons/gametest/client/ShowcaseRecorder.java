@@ -32,10 +32,6 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -51,7 +47,6 @@ import java.util.concurrent.Executors;
  * GIF of crops growing inside and outside the zone. The game is always muted.
  * Pictures: runs/showcase/screenshots/*.png, GIF frames: runs/showcase/frames/<clip>/f0000.png (tools/make_gifs.sh).
  */
-@EventBusSubscriber(modid = RadiantBeacons.MOD_ID, value = Dist.CLIENT)
 public final class ShowcaseRecorder {
     private static final boolean ENABLED = Boolean.getBoolean("radiantbeacons.showcase");
     private static final ExecutorService WRITER = Executors.newSingleThreadExecutor(task -> {
@@ -85,8 +80,7 @@ public final class ShowcaseRecorder {
     private ShowcaseRecorder() {
     }
 
-    @SubscribeEvent
-    public static void onTick(ClientTickEvent.Post event) {
+    public static void onTick() {
         if (!ENABLED) {
             return;
         }
