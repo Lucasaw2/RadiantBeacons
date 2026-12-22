@@ -5,10 +5,9 @@ import io.github.lucasaw2.radiantbeacons.beacon.Mineral;
 import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -50,9 +49,10 @@ public class BeaconStatsButton extends AbstractButton {
      * Drawn next to the mouse and kept inside the screen. (A vanilla widget tooltip goes above or below the widget,
      * and this one is too tall for that on small screens.)
      */
-    private void extractStatsTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (isHovered() && !lines.isEmpty()) {
-            graphics.setComponentTooltipForNextFrame(Minecraft.getInstance().font, lines, mouseX, mouseY);
+    private void showStatsTooltip() {
+        var screen = Minecraft.getInstance().screen;
+        if (screen != null && isHovered() && !lines.isEmpty()) {
+            screen.setTooltipForNextRenderPass(lines.stream().map(Component::getVisualOrderText).toList());
         }
     }
 
@@ -153,13 +153,13 @@ public class BeaconStatsButton extends AbstractButton {
     }
 
     @Override
-    public void onPress(InputWithModifiers input) {
+    public void onPress() {
         // Only a tooltip
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        extractStatsTooltip(graphics, mouseX, mouseY);
+    protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        showStatsTooltip();
         int x0 = getX(), y0 = getY(), x1 = x0 + width, y1 = y0 + height;
         // A small vanilla-like button: black outline, light top-left edge, dark bottom-right edge
         graphics.fill(x0, y0, x1, y1, 0xFF000000);
@@ -169,7 +169,7 @@ public class BeaconStatsButton extends AbstractButton {
         graphics.fill(x0 + 2, y1 - 2, x1 - 1, y1 - 1, 0xFF373737);
         graphics.fill(x1 - 2, y0 + 2, x1 - 1, y1 - 1, 0xFF373737);
         var font = Minecraft.getInstance().font;
-        graphics.centeredText(font, "i", x0 + width / 2 + 1, y0 + 2, isHoveredOrFocused() ? 0xFFFFFF55 : 0xFFFFFFFF);
+        graphics.drawCenteredString(font, "i", x0 + width / 2 + 1, y0 + 2, isHoveredOrFocused() ? 0xFFFFFF55 : 0xFFFFFFFF);
     }
 
     @Override

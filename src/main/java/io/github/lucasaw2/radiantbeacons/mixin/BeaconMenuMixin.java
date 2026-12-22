@@ -18,7 +18,7 @@ import java.util.Optional;
 
 /**
  * When a player confirms a netherite effect in the beacon menu, the server checks the pyramid's netherite.
- * (Minecraft 26.1 does not check the chosen effects itself: the choice is simply refused, and the payment kept.)
+ * (Minecraft 1.21.1 does not check the chosen effects itself: the choice is simply refused, and the payment kept.)
  */
 @Mixin(BeaconMenu.class)
 public abstract class BeaconMenuMixin {

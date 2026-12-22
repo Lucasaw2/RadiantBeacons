@@ -29,12 +29,12 @@ public final class FifthLayerTests {
     /** A real beacon on 5 layers of iron: level 5, and its effect lasts 19 s (level 4: 17 s). */
     private static void levelFive(GameTestHelper helper) {
         pyramid(helper, 5, Blocks.IRON_BLOCK);
-        setPrimary(helper, MobEffects.JUMP_BOOST);
+        setPrimary(helper, MobEffects.JUMP);
         ServerPlayer player = playerAt(helper, BEACON.offset(3, 1, -3));
         helper.succeedWhen(() -> {
             check(helper, levels(helper) == 5, "beacon level is " + levels(helper) + ", expected 5");
             check(helper, BeaconLevels.hasAreaEffects(levels(helper)), "level 5 does not unlock the area effects");
-            MobEffectInstance effect = player.getEffect(MobEffects.JUMP_BOOST);
+            MobEffectInstance effect = player.getEffect(MobEffects.JUMP);
             check(helper, effect != null, "the player has no Jump Boost yet");
             check(helper, effect.getDuration() > 17 * 20, "Jump Boost lasts only " + effect.getDuration() + " ticks");
             remove(helper, player);

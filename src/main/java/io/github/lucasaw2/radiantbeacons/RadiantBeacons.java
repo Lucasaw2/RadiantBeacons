@@ -2,7 +2,7 @@ package io.github.lucasaw2.radiantbeacons;
 
 import com.mojang.logging.LogUtils;
 import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -26,7 +26,7 @@ public class RadiantBeacons {
         container.registerConfig(ModConfig.Type.CLIENT, ModConfigs.CLIENT_SPEC);
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 }

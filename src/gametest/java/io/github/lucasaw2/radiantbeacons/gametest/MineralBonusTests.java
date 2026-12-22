@@ -77,10 +77,10 @@ public final class MineralBonusTests {
     /** A real beacon on diamond gives Speed II instead of Speed I. */
     private static void diamondAmplifier(GameTestHelper helper) {
         pyramid(helper, 1, Blocks.DIAMOND_BLOCK);
-        setPrimary(helper, MobEffects.SPEED);
+        setPrimary(helper, MobEffects.MOVEMENT_SPEED);
         ServerPlayer player = playerAt(helper, BEACON.offset(-2, 1, -2));
         helper.succeedWhen(() -> {
-            MobEffectInstance effect = player.getEffect(MobEffects.SPEED);
+            MobEffectInstance effect = player.getEffect(MobEffects.MOVEMENT_SPEED);
             check(helper, effect != null, "the player has no Speed yet");
             check(helper, effect.getAmplifier() == 1, "Speed level is " + (effect.getAmplifier() + 1) + ", expected 2");
             remove(helper, player);

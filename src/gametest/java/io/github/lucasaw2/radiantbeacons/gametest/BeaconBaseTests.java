@@ -1,7 +1,7 @@
 package io.github.lucasaw2.radiantbeacons.gametest;
 
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.world.level.block.Blocks;
 
 import static io.github.lucasaw2.radiantbeacons.gametest.TestKit.*;
@@ -17,7 +17,7 @@ public final class BeaconBaseTests {
         helper.succeedWhen(() -> {
             int levels = levels(helper);
             if (levels != 4) {
-                throw helper.assertionException(Component.literal("Expected beacon level 4, got " + levels));
+                throw new GameTestAssertException("Expected beacon level 4, got " + levels);
             }
         });
     }

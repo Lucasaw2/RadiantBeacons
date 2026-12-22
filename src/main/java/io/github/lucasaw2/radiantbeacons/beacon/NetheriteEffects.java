@@ -4,7 +4,7 @@ import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.List;
 

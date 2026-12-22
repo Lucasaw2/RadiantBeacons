@@ -18,6 +18,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -41,7 +42,7 @@ import java.util.List;
  * Automatic test of the real client (only with -Dradiantbeacons.autotest=true, see the "clientAutoTest" run).
  * It creates a flat creative world, builds a beacon pyramid with netherite, opens the beacon screen for real and
  * checks the Netherite panel (unlocked with 22% netherite, locked with 11%), with screenshots.
- * The game is always muted. Results: runs/autotest/autotest/report.txt and runs/autotest/screenshots/*.png
+ * The game is always muted. Results: runs/1.21.1/autotest/autotest/report.txt and runs/1.21.1/autotest/screenshots/*.png
  */
 @EventBusSubscriber(modid = RadiantBeacons.MOD_ID, value = Dist.CLIENT)
 public final class ClientAutoTest {
@@ -109,10 +110,10 @@ public final class ClientAutoTest {
 
     private static void createWorld(Minecraft mc) {
         String id = "autotest_" + System.currentTimeMillis();
-        LevelSettings settings = new LevelSettings(id, GameType.CREATIVE,
-                new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT);
+        LevelSettings settings = new LevelSettings(id, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
+                new GameRules(), WorldDataConfiguration.DEFAULT);
         mc.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(12345L, false, false),
-                registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
+                registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
                 mc.screen);
     }
 
@@ -244,11 +245,11 @@ public final class ClientAutoTest {
     private static void shot(String name) {
         step("clean before " + name, 4, () -> {
             Minecraft.getInstance().gui.getChat().clearMessages(false);
-            Minecraft.getInstance().getToastManager().clear();
+            Minecraft.getInstance().getToasts().clear();
         });
         step("screenshot " + name, 5, () -> {
             Minecraft mc = Minecraft.getInstance();
-            Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), 1, message -> info("screenshot " + name + ".png"));
+            Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), message -> info("screenshot " + name + ".png"));
         });
     }
 

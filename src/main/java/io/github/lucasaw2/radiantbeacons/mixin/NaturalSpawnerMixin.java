@@ -21,7 +21,7 @@ public abstract class NaturalSpawnerMixin {
                                                            ChunkGenerator generator, MobSpawnSettings.SpawnerData spawnerData,
                                                            BlockPos.MutableBlockPos pos, double nearestPlayerDistanceSqr,
                                                            CallbackInfoReturnable<Boolean> cir) {
-        if (AreaEffects.blocksSpawn(level, pos, spawnerData.type())) {
+        if (AreaEffects.blocksSpawn(level, pos, spawnerData.type)) {
             cir.setReturnValue(false);
         }
     }

@@ -6,17 +6,16 @@ import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.ShapeRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.shapes.Shapes;
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 /**
  * Range preview: look at a beacon and its zone appears as a frame in the world (cyan, green when the area effects
@@ -82,7 +81,7 @@ public final class RangePreview {
     }
 
     /** Called while the world is drawn. */
-    public static void render(Camera camera, PoseStack poseStack, SubmitNodeCollector collector) {
+    public static void render(Camera camera, PoseStack poseStack, MultiBufferSource.BufferSource buffers) {
         BeaconInfo info = shown();
         Minecraft mc = Minecraft.getInstance();
         if (info == null || mc.player == null) {
@@ -97,18 +96,16 @@ public final class RangePreview {
         AABB ring = new AABB(area.minX, feet, area.minZ, area.maxX, feet + 0.05, area.maxZ);
 
         poseStack.pushPose();
-        poseStack.translate(-camera.position().x(), -camera.position().y(), -camera.position().z());
-        lines(collector, poseStack, frame, color);
-        lines(collector, poseStack, ring, color);
+        poseStack.translate(-camera.getPosition().x(), -camera.getPosition().y(), -camera.getPosition().z());
+        lines(buffers, poseStack, frame, color);
+        lines(buffers, poseStack, ring, color);
         poseStack.popPose();
+        buffers.endBatch(RenderType.lines());
     }
 
-    /** The edges of a box, as 3-pixel lines. */
-    private static void lines(SubmitNodeCollector collector, PoseStack poseStack, AABB box, int color) {
-        collector.submitCustomGeometry(poseStack, RenderTypes.lines(), (pose, consumer) -> {
-            PoseStack stack = new PoseStack();
-            stack.last().set(pose);
-            ShapeRenderer.renderShape(stack, consumer, Shapes.create(box), 0, 0, 0, color, 3f);
-        });
+    /** The 12 edges of a box. */
+    private static void lines(MultiBufferSource.BufferSource buffers, PoseStack poseStack, AABB box, int color) {
+        LevelRenderer.renderLineBox(poseStack, buffers.getBuffer(RenderType.lines()), box,
+                (color >> 16 & 255) / 255f, (color >> 8 & 255) / 255f, (color & 255) / 255f, 1f);
     }
 }

@@ -7,7 +7,7 @@ import io.github.lucasaw2.radiantbeacons.client.BeaconScreenAccess;
 import io.github.lucasaw2.radiantbeacons.client.BeaconStatsButton;
 import io.github.lucasaw2.radiantbeacons.client.NetheriteEffectButton;
 import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.BeaconScreen;
 import net.minecraft.core.BlockPos;
@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -142,9 +142,9 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
     }
 
     /** Drawn just before the beacon window itself, so the window covers the right edge of the tab. */
-    @Inject(method = "extractBackground", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
-    private void radiantbeacons$drawNetheriteTab(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    @Inject(method = "renderBg", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIIIII)V"))
+    private void radiantbeacons$drawNetheriteTab(GuiGraphics graphics, float partialTick, int mouseX, int mouseY, CallbackInfo ci) {
         if (radiantbeacons$buttons.isEmpty()) {
             return;
         }
@@ -164,17 +164,17 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
         graphics.fill(ix0, iy0, ix1, iy1, RB$SHADOW);
         graphics.fill(ix0 + 1, iy0 + 1, ix1, iy1, RB$DARK);
         int centerX = (ix0 + ix1) / 2;
-        graphics.item(new ItemStack(Items.NETHERITE_INGOT), centerX - 8, iy0 + 3);
+        graphics.renderItem(new ItemStack(Items.NETHERITE_INGOT), centerX - 8, iy0 + 3);
         // How much netherite the pyramid has (green when it is enough), and how much is needed
         int textY = topPos + RB$BUTTONS_TOP + 4 * 24 + 3;
         int threshold = radiantbeacons$thresholdPercent();
         if (radiantbeacons$netherite >= 0) {
             int percent = (int) Math.floor(radiantbeacons$netherite * 100 + 1e-6);
-            graphics.centeredText(font, percent + "%", centerX, textY, percent >= threshold ? 0xFF55FF55 : 0xFFFF5555);
+            graphics.drawCenteredString(font, percent + "%", centerX, textY, percent >= threshold ? 0xFF55FF55 : 0xFFFF5555);
         } else {
-            graphics.centeredText(font, "-", centerX, textY, 0xFFA0A0A0);
+            graphics.drawCenteredString(font, "-", centerX, textY, 0xFFA0A0A0);
         }
-        graphics.centeredText(font, "/" + threshold + "%", centerX, textY + 10, 0xFFA0A0A0);
+        graphics.drawCenteredString(font, "/" + threshold + "%", centerX, textY + 10, 0xFFA0A0A0);
     }
 
     @Override

@@ -15,8 +15,8 @@ base {
     archivesName = 'radiant-beacons-neoforge'
 }
 
-// Minecraft 26.x runs on Java 25
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+// Minecraft 1.21.1 runs on Java 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // Automated in-game tests (GameTests). Kept out of the released jar.
 sourceSets {
@@ -43,18 +43,10 @@ neoForge {
         }
 
         // Plays the game by itself: opens the beacon screen for real, checks it and takes screenshots (runs/autotest)
-        recordShowcase {
-            client()
-            sourceSet = sourceSets.gametest
-            gameDirectory = project.file('runs/showcase')
-            systemProperty 'radiantbeacons.showcase', 'true'
-            programArguments.addAll('--width', '1280', '--height', '720')
-        }
-
         clientAutoTest {
             client()
             sourceSet = sourceSets.gametest
-            gameDirectory = project.file('runs/autotest')
+            gameDirectory = project.file('runs/1.21.1/autotest')
             systemProperty 'radiantbeacons.autotest', 'true'
             programArguments.addAll('--width', '1280', '--height', '720')
         }
@@ -68,6 +60,7 @@ neoForge {
         gameTestServer {
             type = 'gameTestServer'
             sourceSet = sourceSets.gametest
+            gameDirectory = project.file('runs/1.21.1/gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
     }

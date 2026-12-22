@@ -14,7 +14,7 @@ public class MakeArena {
         try (var out = new DataOutputStream(new GZIPOutputStream(new FileOutputStream(args[0])))) {
             out.writeByte(10); // root compound
             out.writeUTF("");
-            out.writeByte(3); out.writeUTF("DataVersion"); out.writeInt(5023); // older data is upgraded by the game
+            out.writeByte(3); out.writeUTF("DataVersion"); out.writeInt(3955); // older data is upgraded by the game
             out.writeByte(9); out.writeUTF("size"); out.writeByte(3); out.writeInt(3);
             out.writeInt(sx); out.writeInt(sy); out.writeInt(sz);
             out.writeByte(9); out.writeUTF("palette"); out.writeByte(10); out.writeInt(1);

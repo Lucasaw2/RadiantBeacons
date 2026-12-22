@@ -64,7 +64,7 @@ public final class NetheriteTests {
         } finally {
             ModConfigs.NETHERITE_EFFECTS.set(true);
         }
-        check(helper, NetheriteEffects.allowedPrimary(MobEffects.SPEED, enough) == MobEffects.SPEED, "a vanilla effect was blocked");
+        check(helper, NetheriteEffects.allowedPrimary(MobEffects.MOVEMENT_SPEED, enough) == MobEffects.MOVEMENT_SPEED, "a vanilla effect was blocked");
         helper.succeed();
     }
 
@@ -74,8 +74,8 @@ public final class NetheriteTests {
         check(helper, NetheriteEffects.validate(MobEffects.SATURATION, MobEffects.REGENERATION, 4, shares), "Saturation + Regeneration refused");
         check(helper, NetheriteEffects.validate(MobEffects.SATURATION, MobEffects.SATURATION, 4, shares), "Saturation II refused");
         check(helper, !NetheriteEffects.validate(MobEffects.SATURATION, MobEffects.REGENERATION, 3, shares), "secondary allowed at level 3");
-        check(helper, !NetheriteEffects.validate(MobEffects.SATURATION, MobEffects.SPEED, 4, shares), "Speed allowed as secondary");
-        check(helper, !NetheriteEffects.validate(MobEffects.SPEED, MobEffects.NIGHT_VISION, 4, shares), "Night Vision allowed as secondary");
+        check(helper, !NetheriteEffects.validate(MobEffects.SATURATION, MobEffects.MOVEMENT_SPEED, 4, shares), "Speed allowed as secondary");
+        check(helper, !NetheriteEffects.validate(MobEffects.MOVEMENT_SPEED, MobEffects.NIGHT_VISION, 4, shares), "Night Vision allowed as secondary");
         helper.succeed();
     }
 
@@ -97,7 +97,7 @@ public final class NetheriteTests {
 
     /** What the server does when a player picks an effect and clicks the green tick. */
     private static boolean confirm(GameTestHelper helper, Holder<MobEffect> effect) {
-        BeaconBlockEntity beacon = helper.getBlockEntity(BEACON, BeaconBlockEntity.class);
+        BeaconBlockEntity beacon = helper.<BeaconBlockEntity>getBlockEntity(BEACON);
         ContainerData data = data(beacon);
         data.set(0, 1); // level 1, without waiting for the beacon's own check
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -114,9 +114,9 @@ public final class NetheriteTests {
         check(helper, !confirm(helper, MobEffects.FIRE_RESISTANCE), "the menu accepts Fire Resistance with 11% netherite");
         pyramidWithNetherite(helper, 2);
         check(helper, confirm(helper, MobEffects.FIRE_RESISTANCE), "the menu refuses Fire Resistance with 22% netherite");
-        Holder<?> kept = primary(helper.getBlockEntity(BEACON, BeaconBlockEntity.class));
+        Holder<?> kept = primary(helper.<BeaconBlockEntity>getBlockEntity(BEACON));
         check(helper, MobEffects.FIRE_RESISTANCE.equals(kept), "the beacon did not keep Fire Resistance: " + kept);
-        check(helper, confirm(helper, MobEffects.SPEED), "the menu refuses a vanilla effect");
+        check(helper, confirm(helper, MobEffects.MOVEMENT_SPEED), "the menu refuses a vanilla effect");
         helper.succeed();
     }
 
@@ -124,7 +124,7 @@ public final class NetheriteTests {
     private static void saved(GameTestHelper helper) {
         pyramidWithNetherite(helper, 2);
         setPrimary(helper, MobEffects.SLOW_FALLING);
-        BeaconBlockEntity beacon = helper.getBlockEntity(BEACON, BeaconBlockEntity.class);
+        BeaconBlockEntity beacon = helper.<BeaconBlockEntity>getBlockEntity(BEACON);
         var registries = helper.getLevel().registryAccess();
         BlockEntity loaded = BlockEntity.loadStatic(beacon.getBlockPos(), beacon.getBlockState(),
                 beacon.saveWithFullMetadata(registries), registries);

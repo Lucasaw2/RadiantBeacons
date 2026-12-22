@@ -6,7 +6,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 /** NeoForge hooks of the client (a Fabric version only needs to rewrite this class). */
 @EventBusSubscriber(modid = RadiantBeacons.MOD_ID, value = Dist.CLIENT)
@@ -20,7 +20,9 @@ public final class ClientEvents {
     }
 
     @SubscribeEvent
-    public static void onWorldGeometry(SubmitCustomGeometryEvent event) {
-        RangePreview.render(Minecraft.getInstance().gameRenderer.getMainCamera(), event.getPoseStack(), event.getSubmitNodeCollector());
+    public static void onRenderLevel(RenderLevelStageEvent event) {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
+            RangePreview.render(event.getCamera(), event.getPoseStack(), Minecraft.getInstance().renderBuffers().bufferSource());
+        }
     }
 }

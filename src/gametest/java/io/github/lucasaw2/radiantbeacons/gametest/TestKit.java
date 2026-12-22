@@ -3,7 +3,7 @@ package io.github.lucasaw2.radiantbeacons.gametest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.level.block.Block;
@@ -49,7 +49,7 @@ public final class TestKit {
     /** Chooses the beacon's primary effect, like a player would in the beacon menu. */
     public static void setPrimary(GameTestHelper helper, Holder<MobEffect> effect) {
         try {
-            PRIMARY.set(helper.getBlockEntity(BEACON, BeaconBlockEntity.class), effect);
+            PRIMARY.set(helper.<BeaconBlockEntity>getBlockEntity(BEACON), effect);
         } catch (IllegalAccessException e) {
             throw new IllegalStateException(e);
         }
@@ -57,7 +57,7 @@ public final class TestKit {
 
     /** The pyramid level the beacon has measured (0 to 4 in vanilla). */
     public static int levels(GameTestHelper helper) {
-        BeaconBlockEntity beacon = helper.getBlockEntity(BEACON, BeaconBlockEntity.class);
+        BeaconBlockEntity beacon = helper.<BeaconBlockEntity>getBlockEntity(BEACON);
         try {
             return LEVELS.getInt(beacon);
         } catch (IllegalAccessException e) {
@@ -81,7 +81,7 @@ public final class TestKit {
 
     public static void check(GameTestHelper helper, boolean ok, String message) {
         if (!ok) {
-            throw helper.assertionException(Component.literal(message));
+            throw new GameTestAssertException(message);
         }
     }
 

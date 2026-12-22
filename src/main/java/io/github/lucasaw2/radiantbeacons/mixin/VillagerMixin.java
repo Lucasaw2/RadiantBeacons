@@ -1,7 +1,7 @@
 package io.github.lucasaw2.radiantbeacons.mixin;
 
 import io.github.lucasaw2.radiantbeacons.beacon.AreaEffects;
-import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

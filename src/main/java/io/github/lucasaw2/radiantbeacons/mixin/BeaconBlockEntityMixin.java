@@ -18,12 +18,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.jspecify.annotations.Nullable;
-
-import java.util.function.Predicate;
+import javax.annotation.Nullable;
 
 /**
  * Changes to the vanilla beacon: a 5th pyramid layer, and every 4 seconds (when it gives its effects) the mineral
@@ -57,17 +54,11 @@ public abstract class BeaconBlockEntityMixin {
         }
     }
 
-    /** The beacon keeps a netherite effect chosen in the menu (vanilla only keeps its own 6 effects). */
+    /** The beacon keeps a netherite effect chosen in the menu (vanilla only keeps its own 6 effects). Also used when loading. */
     @Inject(method = "filterEffect", at = @At("HEAD"), cancellable = true)
     private static void radiantbeacons$keepNetheriteEffect(@Nullable Holder<MobEffect> effect, CallbackInfoReturnable<Holder<MobEffect>> cir) {
         if (NetheriteEffects.isNetheriteEffect(effect) && NetheriteEffects.enabled()) {
             cir.setReturnValue(effect);
         }
-    }
-
-    /** Same when the world is loaded again. */
-    @ModifyArg(method = "loadEffect", at = @At(value = "INVOKE", target = "Ljava/util/Optional;filter(Ljava/util/function/Predicate;)Ljava/util/Optional;"))
-    private static Predicate<Holder<MobEffect>> radiantbeacons$loadNetheriteEffect(Predicate<Holder<MobEffect>> vanilla) {
-        return vanilla.or(effect -> NetheriteEffects.isNetheriteEffect(effect) && NetheriteEffects.enabled());
     }
 }
