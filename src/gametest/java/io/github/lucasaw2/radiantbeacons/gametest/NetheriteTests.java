@@ -4,6 +4,7 @@ import io.github.lucasaw2.radiantbeacons.beacon.MineralShares;
 import io.github.lucasaw2.radiantbeacons.beacon.NetheriteEffects;
 import io.github.lucasaw2.radiantbeacons.beacon.PyramidScan;
 import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
+import io.github.lucasaw2.radiantbeacons.gametest.mixin.BeaconTestAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -22,16 +23,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import java.lang.reflect.Field;
 import java.util.Optional;
 
 import static io.github.lucasaw2.radiantbeacons.gametest.TestKit.*;
 
 /** Netherite: 20% of the pyramid unlocks Night Vision, Fire Resistance, Slow Falling and Saturation. */
 public final class NetheriteTests {
-    private static final Field DATA = field(BeaconBlockEntity.class, "dataAccess");
-    private static final Field PRIMARY = field(BeaconBlockEntity.class, "primaryPower");
-
     static void init() {
         GameTests.add("netherite_effects_need_20_percent", NetheriteTests::threshold);
         GameTests.add("netherite_effect_combinations", NetheriteTests::combinations);
@@ -80,19 +77,11 @@ public final class NetheriteTests {
     }
 
     private static ContainerData data(BeaconBlockEntity beacon) {
-        try {
-            return (ContainerData) DATA.get(beacon);
-        } catch (IllegalAccessException e) {
-            throw new IllegalStateException(e);
-        }
+        return ((BeaconTestAccessor) beacon).radiantbeaconsTest$data();
     }
 
     private static Holder<?> primary(BlockEntity beacon) {
-        try {
-            return (Holder<?>) PRIMARY.get(beacon);
-        } catch (IllegalAccessException e) {
-            throw new IllegalStateException(e);
-        }
+        return ((BeaconTestAccessor) beacon).radiantbeaconsTest$primary();
     }
 
     /** What the server does when a player picks an effect and clicks the green tick. */

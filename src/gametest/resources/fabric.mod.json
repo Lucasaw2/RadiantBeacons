@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "radiantbeacons_gametest",
+  "version": "1.0.0",
+  "name": "Radiant Beacons tests",
+  "description": "Automated tests of Radiant Beacons (dev only, never released).",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.lucasaw2.radiantbeacons.gametest.GameTests"
+    ],
+    "client": [
+      "io.github.lucasaw2.radiantbeacons.gametest.client.GameTestClient"
+    ]
+  },
+  "mixins": [
+    "radiantbeacons_gametest.mixins.json"
+  ],
+  "depends": {
+    "radiantbeacons": "*",
+    "fabric-api": "*"
+  }
+}

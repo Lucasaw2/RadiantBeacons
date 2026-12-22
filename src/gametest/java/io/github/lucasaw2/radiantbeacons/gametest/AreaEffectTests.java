@@ -4,6 +4,7 @@ import io.github.lucasaw2.radiantbeacons.beacon.AreaEffects;
 import io.github.lucasaw2.radiantbeacons.beacon.BeaconAreas;
 import io.github.lucasaw2.radiantbeacons.beacon.PyramidScan;
 import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
+import io.github.lucasaw2.radiantbeacons.gametest.mixin.VillagerTestAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -19,8 +20,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.phys.Vec3;
-
-import java.lang.reflect.Method;
 
 import static io.github.lucasaw2.radiantbeacons.gametest.TestKit.*;
 
@@ -109,13 +108,7 @@ public final class AreaEffectTests {
         offers.clear();
         offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, baseCost), new ItemStack(Items.BREAD), 12, 1, 0.05F));
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        try {
-            Method update = Villager.class.getDeclaredMethod("updateSpecialPrices", Player.class);
-            update.setAccessible(true);
-            update.invoke(villager, player);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
+        ((VillagerTestAccessor) villager).radiantbeaconsTest$updateSpecialPrices(player);
         int price = villager.getOffers().getFirst().getCostA().getCount();
         villager.discard();
         return price;

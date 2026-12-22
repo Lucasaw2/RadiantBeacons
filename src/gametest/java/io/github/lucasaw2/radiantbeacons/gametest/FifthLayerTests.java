@@ -5,6 +5,7 @@ import io.github.lucasaw2.radiantbeacons.beacon.BeaconLevels;
 import io.github.lucasaw2.radiantbeacons.beacon.PyramidScan;
 import io.github.lucasaw2.radiantbeacons.beacon.RadiantEffects;
 import io.github.lucasaw2.radiantbeacons.config.ModConfigs;
+import io.github.lucasaw2.radiantbeacons.gametest.mixin.BeaconTestAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,9 +13,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BeaconBlockEntity;
-
-import java.lang.reflect.Method;
 
 import static io.github.lucasaw2.radiantbeacons.gametest.TestKit.*;
 
@@ -68,13 +66,7 @@ public final class FifthLayerTests {
 
     /** Calls the beacon's own pyramid check (private in vanilla). */
     private static int updateBase(Level level, BlockPos beacon) {
-        try {
-            Method method = BeaconBlockEntity.class.getDeclaredMethod("updateBase", Level.class, int.class, int.class, int.class);
-            method.setAccessible(true);
-            return (int) method.invoke(null, level, beacon.getX(), beacon.getY(), beacon.getZ());
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
+        return BeaconTestAccessor.radiantbeaconsTest$updateBase(level, beacon.getX(), beacon.getY(), beacon.getZ());
     }
 
     private FifthLayerTests() {
