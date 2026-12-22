@@ -5,8 +5,8 @@
 ### 📦 Versions
 | Loader | Minecraft | Also needs |
 |---|---|---|
-| **NeoForge** | 26.1, 26.1.1, 26.1.2 (one file), 26.2, 26.3, 26.4 and 26.4.1 (one file, beta) | — |
-| **Fabric** | 26.1, 26.1.1, 26.1.2 (one file), 26.2, 26.3, 26.4 and 26.4.1 (one file) | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api), [Forge Config API Port](https://www.curseforge.com/minecraft/mc-mods/forge-config-api-port) |
+| **NeoForge** | 1.21.1, 26.1, 26.1.1, 26.1.2 (one file), 26.2, 26.3, 26.4 and 26.4.1 (one file, beta) | — |
+| **Fabric** | 1.21.1, 26.1, 26.1.1, 26.1.2 (one file), 26.2, 26.3, 26.4 and 26.4.1 (one file) | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api), [Forge Config API Port](https://www.curseforge.com/minecraft/mc-mods/forge-config-api-port) |
 
 Same features, balance and translations on every version. Install it on the **client and the server**.
 

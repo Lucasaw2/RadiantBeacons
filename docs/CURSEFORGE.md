@@ -48,10 +48,10 @@ Paste `docs/curseforge-description.md` in the description editor (Markdown mode)
 repository, so the repository must be public and pushed first.
 
 ## File upload
-- File: `jars/<NeoForge or Fabric>/<Minecraft version>/radiant-beacons-<loader>-<version>+mc<Minecraft version>.jar` (built on the branch of that version: `main` = NeoForge 26.4, `mc/26.3`, `mc/26.2`, `mc/26.1`, `fabric/26.4`, `fabric/26.3`, `fabric/26.2`, `fabric/26.1`)
+- File: `jars/<NeoForge or Fabric>/<Minecraft version>/radiant-beacons-<loader>-<version>+mc<Minecraft version>.jar` (built on the branch of that version: `main` = NeoForge 26.4, `mc/26.3`, `mc/26.2`, `mc/26.1`, `mc/1.21.1`, `fabric/26.4`, `fabric/26.3`, `fabric/26.2`, `fabric/26.1`, `fabric/1.21.1`)
 - Display name: `Radiant Beacons <version> (<Minecraft version>)` for NeoForge, `Radiant Beacons <version> (Fabric <Minecraft version>)` for Fabric
 - Release type: Beta for NeoForge 26.4 (its NeoForge is still in beta), Release for every Fabric file, Release for the others (a project needs at least one Release file to show in the CurseForge App)
-- Game versions: the branch's version (`mc/26.1` and `fabric/26.1`: tick 26.1, 26.1.1 and 26.1.2; `main` and `fabric/26.4`: tick 26.4 and 26.4.1, tested on both) — Mod loader: NeoForge or Fabric — Java 25 — Environment: Client & Server
+- Game versions: the branch's version (`mc/26.1` and `fabric/26.1`: tick 26.1, 26.1.1 and 26.1.2; `main` and `fabric/26.4`: tick 26.4 and 26.4.1, tested on both) — Mod loader: NeoForge or Fabric — Java 25 (Java 21 for 1.21.1) — Environment: Client & Server
 - Changelog (required by CurseForge): copy the section of that version in `CHANGELOG.md`
 
 ---
@@ -67,4 +67,4 @@ villageois. Un **aperçu de la portée** montre la zone dans le monde, et un **�
 toutes ses stats. Tout se désactive dans la config. Traduit en 9 langues.
 
 ## Future versions (ideas)
-- A 1.21.1 port (NeoForge and Fabric), maybe a Mod Menu config button on Fabric.
+- Maybe a Mod Menu config button on Fabric.
